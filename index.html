@@ -67,6 +67,7 @@ nav .btn{min-height:40px}
 .roi-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:4px;margin:8px 0 28px}.roi-f .t{font:700 26px 'Red Hat Display',sans-serif;color:#8fc2ff}.roi-f .eq{font-size:24px}.frac{display:inline-flex;flex-direction:column;align-items:center;font:600 18px 'Red Hat Display',sans-serif}.frac span:first-child{border-bottom:2px solid #fff;padding:0 6px 4px}.frac span:last-child{padding-top:4px}.note2{flex-basis:100%;font-size:14px;color:#c9d3ec}
 .kpi{width:100%;border-collapse:collapse;font-size:15px}.kpi th{text-align:left;font:700 15px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}.kpi td{border-bottom:1px solid var(--rule);padding:11px 14px 11px 0;vertical-align:top}.kpi td:first-child{font-weight:600;color:var(--magtx);white-space:nowrap}.kpi td:nth-child(2){font-weight:600}.kpi td:nth-child(3){color:var(--mute)}
 .hint2{color:var(--mute);margin-top:-2px}.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}.roi-in{display:grid;gap:12px}.roi-out{background:var(--blue);color:#fff;padding:24px}.roi-out small{color:#c9d3ec;font-size:13px}.roi-out .note{font-size:13px;color:#c9d3ec;margin:10px 0 0}.roi-out .rows div{border-bottom-color:rgba(255,255,255,.15)}
+.links a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 #8fc2ff}.subbar{background:var(--alt);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px);position:sticky;top:61px;z-index:9}.subbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 0}.subt{font:700 18px 'Red Hat Display',sans-serif;margin-right:8px}.pills{display:flex;gap:8px;overflow-x:auto;padding:2px}.pills a{flex:none;text-decoration:none;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;border:1px solid var(--rule);background:var(--paper)}.pills a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tiles a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--mag);padding:20px;border-radius:4px;transition:transform .15s}.tiles a:hover{transform:translateY(-2px)}.tiles b{font:700 18px 'Red Hat Display',sans-serif}.tiles span{color:var(--mute);font-size:15px;flex:1}.tiles i{font-style:normal;font-weight:600;color:var(--magtx);font-size:14px}.cta{background:var(--alt);border-top:1px solid var(--rule)}.cta .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.cta h2{margin-bottom:6px}.cta p{color:var(--mute);margin:0}html{scroll-padding-top:130px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -171,8 +172,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .sheet .note{font-size:13px;color:var(--mute)}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
-@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.credgrid{grid-template-columns:minmax(0,1fr)}.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.subbar{top:0;position:static}.subt{display:none}.credgrid{grid-template-columns:minmax(0,1fr)}.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -184,14 +185,14 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div id="view1">
 <nav>
   <div class="in">
-    <a class="brand" href="#top">OnDemand <span>CFO</span></a>
-    <div class="links">
-      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#transformation">Transformation</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#kpis">KPIs</a><a href="#about">About</a><a href="#faq">FAQ</a>
-    </div>
-    <a class="btn pri" href="#quote">Get a quote</a>
+    <a class="brand" href="#home">OnDemand <span>CFO</span></a>
+    <div class="links"><a href="#home" data-tab="home">Home</a><a href="#about" data-tab="about">About</a><a href="#services" data-tab="services">Services</a><a href="#how" data-tab="method">How we work</a></div>
+    <a class="btn pri" href="#quote" data-tab="quote">Get a quote</a>
   </div>
 </nav>
 
+<main>
+<div class="tabp" data-tab="home">
 <header class="hero band" id="top">
   <div class="in">
     <div>
@@ -201,7 +202,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <a class="btn pri" href="#quote">Get your quote in 2 minutes</a>
         <button class="btn ghost" type="button" id="exbtn2">See an example proposal</button>
       </div>
-      <div class="proof"><span><b>3M · Halliburton · Syngenta</b> alumni</span><span><b>LL.M.</b> Taxation, Miami Law</span><span><b>Lawyer + CPA</b> (Venezuela)</span></div>
+      <div class="proof"><span><b>Mercan · 3M · Halliburton · Syngenta</b> alumni</span><span><b>LL.M.</b> Taxation, Miami Law</span><span><b>Lawyer + CPA</b> (Venezuela)</span></div>
     </div>
     <div class="rings" aria-hidden="false">
       <svg viewBox="40 20 440 420" role="img" aria-label="Finance, law and tax overlap in one CFO">
@@ -274,6 +275,31 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 
+<section class="band alt" id="explore">
+  <div class="in">
+    <h2>What we do</h2>
+    <p class="lede">Four ways OnDemand CFO works with your company.</p>
+    <div class="tiles">
+      <a href="#services"><b>Fractional CFO</b><span>Cash, reporting, tax, budgets and tenders, by the day.</span><i>Services →</i></a>
+      <a href="#transformation"><b>Finance transformation</b><span>Processes, systems, controls and a stronger local team.</span><i>Transformation →</i></a>
+      <a href="#substance"><b>Panama economic substance</b><span>Law 526 review, substance plan and annual file.</span><i>Substance →</i></a>
+      <a href="#aml"><b>AML compliance</b><span>One owner for the program across four desks.</span><i>AML →</i></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="tabp" data-tab="services" hidden>
+<div class="subbar"><div class="in"><span class="subt">Services</span><div class="pills"><a href="#services" data-sub="services">Overview</a><a href="#transformation" data-sub="transformation">Transformation</a><a href="#substance" data-sub="substance">Panama substance</a><a href="#aml" data-sub="aml">AML compliance</a></div></div></div>
+<div class="subp" data-sub="services">
+<section class="band" id="services">
+  <div class="in">
+    <h2>Services</h2>
+    <p class="lede">Pick what you need in the quote tool. Every engagement includes direct CFO counsel to your leadership.</p>
+    <div class="svcs" id="svcgrid"></div>
+  </div>
+</section>
+
 <section class="band alt" id="who">
   <div class="in two">
     <div>
@@ -291,62 +317,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </ul>
   </div>
 </section>
-
-<section class="band sub" id="substance">
-  <div class="in">
-    <div class="two">
-      <div>
-        <p class="tag">Panama · Law 526 of 2026</p>
-        <h2>Ready for Panama's economic substance rules</h2>
-        <p class="lede">From fiscal year 2027, Panamanian entities of multinational groups must prove real substance in Panama to keep foreign passive income untaxed. Without it, that income is taxed at 15%.</p>
-      </div>
-      <div>
-        <ul class="list">
-          <li><b>Who is covered</b><span>Companies and private interest foundations incorporated or domiciled in Panama, part of a multinational group, earning foreign-source passive income such as dividends, interest, royalties and capital gains. Maritime and regulated financial entities follow their own rules.</span></li>
-          <li><b>What must be shown</b><span>Adequate people, premises, assets and operating expenses in Panama, with decisions on the income-generating assets taken in Panama, plus annual reporting to the tax authority.</span></li>
-          <li><b>What is at stake</b><span>A 15% tax on the net foreign passive income, plus possible fines, surcharges and interest.</span></li>
-        </ul>
-      </div>
-    </div>
-    <h3 class="subh">How OnDemand CFO helps</h3>
-    <div class="four">
-      <div><b>Applicability review</b><span>Map the group, the Panamanian entities and each income stream to see who is in scope.</span></div>
-      <div><b>Gap assessment</b><span>Compare current people, premises, expenses and governance against the requirements.</span></div>
-      <div><b>Substance plan</b><span>Board and decision-making in Panama, local resources and costs, aligned with transfer pricing and SEM or EMMA regimes.</span></div>
-      <div><b>Annual file and report</b><span>Evidence kept year-round and the annual substance report prepared for filing.</span></div>
-    </div>
-    <p class="src">Based on Law 526 of 28 May 2026 and its implementing regulations. A lawyer and tax specialist reads the rules; an on-the-ground CFO in Panama helps put the substance in place.</p>
-  </div>
-</section>
-
-<section class="band alt" id="aml">
-  <div class="in">
-    <p class="tag">AML compliance</p>
-    <h2>Anti-money laundering</h2>
-    <p class="lede">AML compliance sits between four desks. Operations onboards the client, finance moves the money, legal holds the ownership records, tax sees the cross-border flows. Each assumes another owns it, and the gaps show up in an inspection.</p>
-    <div class="desks" role="img" aria-label="AML compliance sits between operations, finance, legal and tax, with OnDemand CFO in the middle">
-      <div class="desk d1"><b>Operations</b><span>Client and supplier onboarding, KYC files, document collection</span></div>
-      <div class="desk d2"><b>Finance</b><span>Payments, cash, unusual transactions, bank questionnaires</span></div>
-      <div class="core"><b>OnDemand CFO</b><span>One owner for the whole program</span></div>
-      <div class="desk d3"><b>Legal</b><span>Beneficial owners, contracts, regulator correspondence</span></div>
-      <div class="desk d4"><b>Tax</b><span>Source of funds, cross-border flows, consistency with filings</span></div>
-    </div>
-    <div class="two" style="margin-top:44px">
-      <div>
-        <h3 class="subh" style="margin-top:0">What Panama requires</h3>
-        <p>Law 23 of 2015, regulated by Executive Decree 35 of 2022, requires financial and non-financial reporting entities to run a risk-based program to prevent money laundering, terrorist financing and proliferation financing. Non-financial entities, such as real estate developers and brokers and free-zone companies, are supervised by the Superintendencia de Sujetos No Financieros, and suspicious transactions are reported to the UAF.</p>
-      </div>
-      <ul class="list">
-        <li><b>Risk assessment and manual</b><span>Business risk assessment, AML policies and procedures written for how your company actually works.</span></li>
-        <li><b>Know your client and beneficial owners</b><span>Due diligence files, risk ratings and enhanced checks for high-risk clients and politically exposed persons.</span></li>
-        <li><b>Monitoring tied to finance</b><span>Alerts built on real payment and cash data, with escalation and reporting routes.</span></li>
-        <li><b>Compliance officer support</b><span>Backing for your designated compliance officer, staff training and records kept ready for review.</span></li>
-        <li><b>Inspection readiness</b><span>Self-review against the supervisor's checklist and a remediation plan before the visit, linked to sanctions screening.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
+</div>
+<div class="subp" data-sub="transformation" hidden>
 <section class="band" id="transformation">
   <div class="in">
     <p class="tag">Finance transformation and excellence</p>
@@ -374,16 +346,70 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </section>
-
-<section class="band" id="services">
+</div>
+<div class="subp" data-sub="substance" hidden>
+<section class="band sub" id="substance">
   <div class="in">
-    <h2>Services</h2>
-    <p class="lede">Pick what you need in the quote tool. Every engagement includes direct CFO counsel to your leadership.</p>
-    <div class="svcs" id="svcgrid"></div>
+    <div class="two">
+      <div>
+        <p class="tag">Panama · Law 526 of 2026</p>
+        <h2>Ready for Panama's economic substance rules</h2>
+        <p class="lede">From fiscal year 2027, Panamanian entities of multinational groups must prove real substance in Panama to keep foreign passive income untaxed. Without it, that income is taxed at 15%.</p>
+      </div>
+      <div>
+        <ul class="list">
+          <li><b>Who is covered</b><span>Companies and private interest foundations incorporated or domiciled in Panama, part of a multinational group, earning foreign-source passive income such as dividends, interest, royalties and capital gains. Maritime and regulated financial entities follow their own rules.</span></li>
+          <li><b>What must be shown</b><span>Adequate people, premises, assets and operating expenses in Panama, with decisions on the income-generating assets taken in Panama, plus annual reporting to the tax authority.</span></li>
+          <li><b>What is at stake</b><span>A 15% tax on the net foreign passive income, plus possible fines, surcharges and interest.</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="subh">How OnDemand CFO helps</h3>
+    <div class="four">
+      <div><b>Applicability review</b><span>Map the group, the Panamanian entities and each income stream to see who is in scope.</span></div>
+      <div><b>Gap assessment</b><span>Compare current people, premises, expenses and governance against the requirements.</span></div>
+      <div><b>Substance plan</b><span>Board and decision-making in Panama, local resources and costs, aligned with transfer pricing and SEM or EMMA regimes.</span></div>
+      <div><b>Annual file and report</b><span>Evidence kept year-round and the annual substance report prepared for filing.</span></div>
+    </div>
+    <p class="src">Based on Law 526 of 28 May 2026 and its implementing regulations. A lawyer and tax specialist reads the rules; an on-the-ground CFO in Panama helps put the substance in place.</p>
   </div>
 </section>
+</div>
+<div class="subp" data-sub="aml" hidden>
+<section class="band" id="aml">
+  <div class="in">
+    <p class="tag">AML compliance</p>
+    <h2>Anti-money laundering</h2>
+    <p class="lede">AML compliance sits between four desks. Operations onboards the client, finance moves the money, legal holds the ownership records, tax sees the cross-border flows. Each assumes another owns it, and the gaps show up in an inspection.</p>
+    <div class="desks" role="img" aria-label="AML compliance sits between operations, finance, legal and tax, with OnDemand CFO in the middle">
+      <div class="desk d1"><b>Operations</b><span>Client and supplier onboarding, KYC files, document collection</span></div>
+      <div class="desk d2"><b>Finance</b><span>Payments, cash, unusual transactions, bank questionnaires</span></div>
+      <div class="core"><b>OnDemand CFO</b><span>One owner for the whole program</span></div>
+      <div class="desk d3"><b>Legal</b><span>Beneficial owners, contracts, regulator correspondence</span></div>
+      <div class="desk d4"><b>Tax</b><span>Source of funds, cross-border flows, consistency with filings</span></div>
+    </div>
+    <div class="two" style="margin-top:44px">
+      <div>
+        <h3 class="subh" style="margin-top:0">What Panama requires</h3>
+        <p>Law 23 of 2015, regulated by Executive Decree 35 of 2022, requires financial and non-financial reporting entities to run a risk-based program to prevent money laundering, terrorist financing and proliferation financing. Non-financial entities, such as real estate developers and brokers and free-zone companies, are supervised by the Superintendencia de Sujetos No Financieros, and suspicious transactions are reported to the UAF.</p>
+      </div>
+      <ul class="list">
+        <li><b>Risk assessment and manual</b><span>Business risk assessment, AML policies and procedures written for how your company actually works.</span></li>
+        <li><b>Know your client and beneficial owners</b><span>Due diligence files, risk ratings and enhanced checks for high-risk clients and politically exposed persons.</span></li>
+        <li><b>Monitoring tied to finance</b><span>Alerts built on real payment and cash data, with escalation and reporting routes.</span></li>
+        <li><b>Compliance officer support</b><span>Backing for your designated compliance officer, staff training and records kept ready for review.</span></li>
+        <li><b>Inspection readiness</b><span>Self-review against the supervisor's checklist and a remediation plan before the visit, linked to sanctions screening.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</div>
 
-<section class="band alt" id="how">
+<div class="tabp" data-tab="method" hidden>
+<div class="subbar"><div class="in"><span class="subt">How we work</span><div class="pills"><a href="#how" data-sub="how">Process</a><a href="#kpis" data-sub="kpis">KPIs and ROI</a><a href="#faq" data-sub="faq">FAQ</a></div></div></div>
+<div class="subp" data-sub="how">
+<section class="band" id="how">
   <div class="in">
     <h2>How it works</h2>
     <div class="steps">
@@ -394,8 +420,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </section>
-
-<section class="band alt" id="kpis">
+</div>
+<div class="subp" data-sub="kpis" hidden>
+<section class="band" id="kpis">
   <div class="in">
     <p class="tag">KPIs and ROI</p>
     <h2>How success is measured</h2>
@@ -442,7 +469,25 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </section>
+</div>
+<div class="subp" data-sub="faq" hidden>
+<section class="band" id="faq">
+  <div class="in" style="max-width:860px">
+    <h2>Questions</h2>
+    <details><summary>Where is the work done?</summary><p>From Panama, remotely, in US and Latin American business hours. Site visits are scheduled as needed.</p></details>
+    <details><summary>Who pays for travel?</summary><p>Travel is covered separately by the client at cost (flights, lodging, ground transport and per diem) and is not part of the retainer.</p></details>
+    <details><summary>Do you replace our lawyers and tax advisers?</summary><p>No. Legal and tax judgment is applied inside finance decisions, so you need outside advisers less often and brief them better. Formal legal opinions and filings that require a local licence stay with your counsel.</p></details>
+    <details><summary>How are fees set?</summary><p>A monthly retainer in USD based on days per month, with a day rate that reflects complexity. Extra days are billed at the same rate. A performance bonus of up to 15% of annual fees can be tied to agreed KPIs.</p></details>
+    <details><summary>What is the commitment?</summary><p>An initial term of 6 months, then month to month with 30 days' notice. The role can convert to full-time by mutual agreement, with no conversion fee.</p></details>
+    <details><summary>Does Panama's economic substance law apply to us?</summary><p>It applies to Panamanian companies and foundations that belong to a multinational group and earn foreign-source passive income, from fiscal year 2027. An applicability review maps your entities and income streams and tells you whether you are in scope and what is missing.</p></details>
+    <details><summary>Which companies need an AML program in Panama?</summary><p>Banks and other financial entities, and non-financial reporting entities listed in Law 23 of 2015, such as real estate developers and brokers and free-zone companies. Each needs a risk-based program, due diligence on clients and beneficial owners, monitoring, training and reporting to the UAF. A short review tells you whether you are covered.</p></details>
+    <details><summary>Is our information kept confidential?</summary><p>Yes. Every engagement includes a confidentiality agreement and a conflict-of-interest declaration.</p></details>
+  </div>
+</section>
+</div>
+</div>
 
+<div class="tabp" data-tab="about" hidden>
 <section class="band" id="about">
   <div class="in about">
     <div class="who">
@@ -456,14 +501,16 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div>
       <h2>A finance leader trained in three disciplines</h2>
       <p>Danny has led tax and finance for multinational groups in oilfield services, industrial goods, agribusiness and real estate across the Americas. He has run treasury, reporting and compliance for multi-entity groups, structured trusts and intercompany financing, and managed transfer pricing documentation.</p>
-      <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for an international tax publisher.</p>
+      <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for IBFD's Tax News Service.</p>
       <p>Based in Panama, working in English, Spanish and Portuguese, in the same time zones as the US and Latin America.</p>
       <ul class="credgrid" id="creds"></ul>
     </div>
   </div>
 </section>
+</div>
 
-<section class="band alt" id="quote">
+<div class="tabp" data-tab="quote" hidden>
+<section class="band" id="quote">
   <div class="in">
     <h2>Get your quote</h2>
     <p class="lede">Answer a few questions. The estimate updates as you go, and you can turn it into a full proposal to download as a PDF.</p>
@@ -501,20 +548,10 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </section>
+</div>
+</main>
 
-<section class="band" id="faq">
-  <div class="in" style="max-width:860px">
-    <h2>Questions</h2>
-    <details><summary>Where is the work done?</summary><p>From Panama, remotely, in US and Latin American business hours. Site visits are scheduled as needed.</p></details>
-    <details><summary>Who pays for travel?</summary><p>Travel is covered separately by the client at cost (flights, lodging, ground transport and per diem) and is not part of the retainer.</p></details>
-    <details><summary>Do you replace our lawyers and tax advisers?</summary><p>No. Legal and tax judgment is applied inside finance decisions, so you need outside advisers less often and brief them better. Formal legal opinions and filings that require a local licence stay with your counsel.</p></details>
-    <details><summary>How are fees set?</summary><p>A monthly retainer in USD based on days per month, with a day rate that reflects complexity. Extra days are billed at the same rate. A performance bonus of up to 15% of annual fees can be tied to agreed KPIs.</p></details>
-    <details><summary>What is the commitment?</summary><p>An initial term of 6 months, then month to month with 30 days' notice. The role can convert to full-time by mutual agreement, with no conversion fee.</p></details>
-    <details><summary>Does Panama's economic substance law apply to us?</summary><p>It applies to Panamanian companies and foundations that belong to a multinational group and earn foreign-source passive income, from fiscal year 2027. An applicability review maps your entities and income streams and tells you whether you are in scope and what is missing.</p></details>
-    <details><summary>Which companies need an AML program in Panama?</summary><p>Banks and other financial entities, and non-financial reporting entities listed in Law 23 of 2015, such as real estate developers and brokers and free-zone companies. Each needs a risk-based program, due diligence on clients and beneficial owners, monitoring, training and reporting to the UAF. A short review tells you whether you are covered.</p></details>
-    <details><summary>Is our information kept confidential?</summary><p>Yes. Every engagement includes a confidentiality agreement and a conflict-of-interest declaration.</p></details>
-  </div>
-</section>
+<section class="band cta" id="cta"><div class="in"><div><h2>See what it would cost</h2><p>Ten quick questions, an instant estimate and a proposal you can download.</p></div><a class="btn pri" href="#quote">Get a quote</a></div></section>
 
 <footer class="band">
   <div class="in">
@@ -551,8 +588,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
     base: 'Panama',
     credentials: [
       'Lawyer (Colegio de Abogados de Venezuela) and Contador Público (Colegio de Contadores Públicos de Venezuela)',
-      'Former Tax Director for the Americas and CFO for a multinational real estate and hospitality group with three Panamanian entities',
-      'Senior tax and finance roles at 3M, Halliburton (oilfield services) and Syngenta; led tax for all of Latin America at 3M',
+      'Former Tax Director for the Americas and CFO at Mercan Group, a multinational real estate and hospitality group, overseeing three Panamanian entities',
+      'Senior tax and finance roles at Mercan, 3M, Halliburton (oilfield services) and Syngenta; led tax for all of Latin America at 3M',
+      'Editorial writer for IBFD\'s Tax News Service, covering Latin American jurisdictions; member of the International Fiscal Association (IFA Panamá)',
       'Taught undergraduate and postgraduate taxation at Universidad de Carabobo',
       'US GAAP reporting (including ASC 740 and ASC 450), IFRS and local GAAP; transfer pricing (Local File, Master File, CbCR)',
       'Founder of Energy Gazette: Venezuela Edition, an energy-sector intelligence publication'
@@ -749,10 +787,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
   document.getElementById('svcgrid').innerHTML = Q.svc.map(s => '<div><b>' + s[1] + '</b><span>' + s[3] + '</span></div>').join('');
   const CREDS = [
     ['Lawyer and Contador Público', 'Colegio de Abogados and Colegio de Contadores Públicos, Venezuela'],
-    ['Tax Director, Americas and CFO', 'Multinational real estate and hospitality group, three Panamanian entities'],
-    ['3M · Halliburton · Syngenta', 'Senior tax and finance roles; led tax for all of Latin America at 3M'],
+    ['Tax Director, Americas and CFO', 'Mercan Group: real estate and hospitality, three Panamanian entities'],
+    ['Mercan · 3M · Halliburton · Syngenta', 'Senior tax and finance roles; led tax for all of Latin America at 3M'],
     ['US GAAP · IFRS · transfer pricing', 'ASC 740 and 450; Local File, Master File and CbCR'],
     ['Taught taxation', 'Undergraduate and postgraduate courses, Universidad de Carabobo'],
+    ['IBFD Tax News Service', 'Editorial writer covering Latin American jurisdictions'],
+    ['International Fiscal Association', 'Member, IFA Panamá branch'],
     ['Founder, Energy Gazette', 'Energy-sector intelligence on Venezuela']
   ];
   document.getElementById('creds').innerHTML = CREDS.map(c => '<li><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></li>').join('');
@@ -762,9 +802,32 @@ td.n,th.n{text-align:right;white-space:nowrap}
   const v1 = document.getElementById('view1'), v2 = document.getElementById('view2'), doc = document.getElementById('doc'), msg = document.getElementById('msg');
   const say = t => { msg.textContent = t; };
   makeBtn.addEventListener('click', () => openProposal(false));
-  const route = () => { if (location.hash === '#example') document.getElementById('exbtn').click(); };
+  // ---- Tabs and sub-tabs, routed on the URL hash ----
+  const ROUTES = { home: ['home'], top: ['home'], why: ['home', null, 'why'], explore: ['home', null, 'explore'],
+    services: ['services', 'services'], who: ['services', 'services', 'who'], transformation: ['services', 'transformation'], substance: ['services', 'substance'], aml: ['services', 'aml'],
+    method: ['method', 'how'], how: ['method', 'how'], kpis: ['method', 'kpis'], faq: ['method', 'faq'],
+    about: ['about'], quote: ['quote'] };
+  const showTab = (tab, sub, anchor) => {
+    for (const p of document.querySelectorAll('.tabp')) p.hidden = p.dataset.tab !== tab;
+    const tp = document.querySelector('.tabp[data-tab="' + tab + '"]');
+    if (sub) for (const p of tp.querySelectorAll('.subp')) p.hidden = p.dataset.sub !== sub;
+    for (const a of document.querySelectorAll('nav [data-tab]')) a.toggleAttribute('aria-current', false), a.dataset.tab === tab && a.setAttribute('aria-current', 'page');
+    for (const a of tp.querySelectorAll('.pills a')) a.dataset.sub === sub ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    document.getElementById('cta').hidden = tab === 'quote';
+    const go = () => anchor ? document.getElementById(anchor).scrollIntoView({ behavior: 'instant' }) : window.scrollTo({ top: 0, behavior: 'instant' });
+    lastGo = go; go(); requestAnimationFrame(() => setTimeout(go, 0));
+  };
+  const route = () => {
+    const h = location.hash.slice(1);
+    if (h === 'example') { showTab('quote'); document.getElementById('exbtn').click(); return; }
+    if (!v2.hidden) { v2.hidden = true; v1.hidden = false; }
+    const r = ROUTES[h] || ROUTES.home;
+    showTab(r[0], r[1] || null, r[2]);
+  };
+  let lastGo = null;
   route(); window.addEventListener('hashchange', route);
-  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; document.getElementById('quote').scrollIntoView(); });
+  window.addEventListener('load', () => { if (lastGo) setTimeout(lastGo, 0); });
+  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; if (location.hash === '#quote') route(); else location.hash = 'quote'; });
 
   // Downloads: Claude artifact capability when present, plain browser download otherwise
   let dl = null;
