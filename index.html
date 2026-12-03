@@ -66,6 +66,7 @@ nav .btn{min-height:40px}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
 .sub{background:var(--blue);color:#fff}.sub .lede,.sub .list li span,.sub .src{color:#c9d3ec}.sub .list li{border-bottom-color:rgba(255,255,255,.15)}.tag{display:inline-block;background:var(--mag);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:14px}
 .subh{font-size:22px;margin:40px 0 4px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}.four div{border-top:3px solid var(--mag);padding-top:14px}.four b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px;margin-bottom:4px}.four span{color:#c9d3ec;font-size:15px}
+.desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'d1 . d2' '. core .' 'd3 . d4';gap:28px 14px;margin-top:28px;max-width:900px;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px)),linear-gradient(to top right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px))}.desk{background:var(--paper);border:1px solid var(--rule);padding:16px;border-radius:4px}.desk b,.core b{display:block;font-family:'Red Hat Display',sans-serif;font-size:18px;margin-bottom:4px}.desk span{color:var(--mute);font-size:14px}.d1{grid-area:d1}.d2{grid-area:d2}.d3{grid-area:d3}.d4{grid-area:d4}.core{grid-area:core;background:var(--mag);color:#fff;padding:20px;border-radius:4px;text-align:center;align-self:center}.core span{font-size:14px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -169,7 +170,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pdf{--paper:#fff;--alt:#f2f5fa;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
 @media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:600px){.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -183,7 +184,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="in">
     <a class="brand" href="#top">OnDemand <span>CFO</span></a>
     <div class="links">
-      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#substance">Panama substance</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn pri" href="#quote">Get a quote</a>
   </div>
@@ -237,6 +238,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <tr><td>Tax depth</td><td class="us">Former Tax Director for the Americas; LL.M. in cross-border taxation</td><td>Relies on tax advisers</td><td>Relies on tax advisers</td></tr>
         <tr><td>Hard markets</td><td class="us">Built for Latin America: dual currencies, inflation, sanctions licenses, US-parent reporting</td><td>Depends on the hire</td><td>Usually domestic, single-currency</td></tr>
         <tr><td>Panama substance (Law 526)</td><td class="us">Based in Panama: applicability review, substance plan and annual file</td><td>Depends on the hire</td><td>Rarely covered</td></tr>
+        <tr><td>AML compliance</td><td class="us">Owns the program across operations, finance, legal and tax</td><td>Often left to operations or legal</td><td>Rarely covered</td></tr>
         <tr><td>Commitment</td><td class="us">Monthly retainer, 30 days' notice, can convert to full-time</td><td>Employment contract, severance</td><td>Monthly retainer</td></tr>
         <tr><td>Time to start</td><td class="us">Within 2 weeks</td><td>Months of recruiting</td><td>A few weeks</td></tr>
       </tbody>
@@ -262,6 +264,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <li><b>Companies working under sanctions licenses</b><span>Payments, contracts and counterparties kept inside the scope of each license.</span></li>
       <li><b>Growing companies before their first CFO</b><span>Build the finance function, then hand over to a team you hired with confidence.</span></li>
       <li><b>Panamanian entities of multinational groups</b><span>Holding, financing and IP companies that must prove economic substance under Law 526.</span></li>
+      <li><b>Real estate, free-zone and other reporting entities</b><span>Companies that must run an AML program and face inspections by the supervisor.</span></li>
       <li><b>Interim cover</b><span>A CFO leaves, an audit or a deal is coming: senior cover from week two.</span></li>
     </ul>
   </div>
@@ -291,6 +294,34 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <div><b>Annual file and report</b><span>Evidence kept year-round and the annual substance report prepared for filing.</span></div>
     </div>
     <p class="src">Based on Law 526 of 28 May 2026 and its implementing regulations. A lawyer and tax specialist reads the rules; an on-the-ground CFO in Panama helps put the substance in place.</p>
+  </div>
+</section>
+
+<section class="band alt" id="aml">
+  <div class="in">
+    <p class="tag">AML · Law 23 of 2015</p>
+    <h2>Anti-money laundering: the job nobody wants</h2>
+    <p class="lede">AML compliance sits between four desks. Operations onboards the client, finance moves the money, legal holds the ownership records, tax sees the cross-border flows. Each assumes another owns it, and the gaps show up in an inspection.</p>
+    <div class="desks" role="img" aria-label="AML compliance sits between operations, finance, legal and tax, with OnDemand CFO in the middle">
+      <div class="desk d1"><b>Operations</b><span>Client and supplier onboarding, KYC files, document collection</span></div>
+      <div class="desk d2"><b>Finance</b><span>Payments, cash, unusual transactions, bank questionnaires</span></div>
+      <div class="core"><b>OnDemand CFO</b><span>One owner for the whole program</span></div>
+      <div class="desk d3"><b>Legal</b><span>Beneficial owners, contracts, regulator correspondence</span></div>
+      <div class="desk d4"><b>Tax</b><span>Source of funds, cross-border flows, consistency with filings</span></div>
+    </div>
+    <div class="two" style="margin-top:44px">
+      <div>
+        <h3 class="subh" style="margin-top:0">What Panama requires</h3>
+        <p>Law 23 of 2015, regulated by Executive Decree 35 of 2022, requires financial and non-financial reporting entities to run a risk-based program to prevent money laundering, terrorist financing and proliferation financing. Non-financial entities, such as real estate developers and brokers and free-zone companies, are supervised by the Superintendencia de Sujetos No Financieros, and suspicious transactions are reported to the UAF.</p>
+      </div>
+      <ul class="list">
+        <li><b>Risk assessment and manual</b><span>Business risk assessment, AML policies and procedures written for how your company actually works.</span></li>
+        <li><b>Know your client and beneficial owners</b><span>Due diligence files, risk ratings and enhanced checks for high-risk clients and politically exposed persons.</span></li>
+        <li><b>Monitoring tied to finance</b><span>Alerts built on real payment and cash data, with escalation and reporting routes.</span></li>
+        <li><b>Compliance officer support</b><span>Backing for your designated compliance officer, staff training and records kept ready for review.</span></li>
+        <li><b>Inspection readiness</b><span>Self-review against the supervisor's checklist and a remediation plan before the visit, linked to sanctions screening.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -378,6 +409,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <details><summary>How are fees set?</summary><p>A monthly retainer in USD based on days per month, with a day rate that reflects complexity. Extra days are billed at the same rate. A performance bonus of up to 15% of annual fees can be tied to agreed KPIs.</p></details>
     <details><summary>What is the commitment?</summary><p>An initial term of 6 months, then month to month with 30 days' notice. The role can convert to full-time by mutual agreement, with no conversion fee.</p></details>
     <details><summary>Does Panama's economic substance law apply to us?</summary><p>It applies to Panamanian companies and foundations that belong to a multinational group and earn foreign-source passive income, from fiscal year 2027. An applicability review maps your entities and income streams and tells you whether you are in scope and what is missing.</p></details>
+    <details><summary>Which companies need an AML program in Panama?</summary><p>Banks and other financial entities, and non-financial reporting entities listed in Law 23 of 2015, such as real estate developers and brokers and free-zone companies. Each needs a risk-based program, due diligence on clients and beneficial owners, monitoring, training and reporting to the UAF. A short review tells you whether you are covered.</p></details>
     <details><summary>Is our information kept confidential?</summary><p>Yes. Every engagement includes a confidentiality agreement and a conflict-of-interest declaration.</p></details>
   </div>
 </section>
@@ -443,6 +475,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       ['cmp','Sanctions and anti-corruption compliance',1,'Counterparty and payment screening process, compliance controls and records','Ongoing'],
       ['aud','External audit coordination',0.5,'Audit calendar, PBC lists, single point of contact for auditors','Annual'],
       ['brd','Board, parent or investor reporting',0.5,'Monthly or quarterly management pack and KPI dashboard','Monthly / quarterly'],
+      ['aml','AML compliance program',1.5,'Risk assessment, AML manual, client and beneficial-owner due diligence, monitoring, training and inspection readiness','Ongoing'],
       ['sub','Panama economic substance (Law 526)',1,'Applicability review, gap assessment, substance plan, evidence file and annual substance report','Annual / ongoing'],
       ['bld','Build or restructure the finance function',1,'Chart of accounts, policies, systems review, hiring and training of staff','First 90 days']
     ],
