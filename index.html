@@ -3,181 +3,364 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OnDemand CFO Quote</title>
+<title>OnDemand CFO</title>
+<meta name="description" content="OnDemand CFO by AbaxGrid: the CFO who speaks law and tax. Senior finance leadership by the day, delivered from Panama.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a finance advisory firm's intake desk, calm and exact
-   IDEA: an engagement-letter generator: answers in, priced proposal out
-   PICTURE: the live fee panel beside the questionnaire, then the proposal sheet
-   COLOUR and TYPE: white, ink #121212, red tab #e3120b, slate #2e6f8e; Source Serif 4 + Inter
-   LAYOUT: one calm form column with a sticky estimate; proposal as a printable sheet */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#0c1317);--paper:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5a6670,#9aa8b1);--rule:light-dark(#d6dde2,#26343c);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--panel:light-dark(#e3ecf0,#18262e)}
+/* VOICE: senior advisory firm, confident and precise, no hype
+   IDEA: three disciplines in one seat: finance, law and tax overlap in one CFO
+   PICTURE: three overlapping rings in the hero with OnDemand CFO at the centre
+   COLOUR and TYPE: oxford blue #0b1f4b bands, white panels, magenta #e0115f accent; Red Hat Display + Red Hat Text
+   LAYOUT: blue hero, white sections divided by rules, quote tool with sticky estimate, blue footer */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--alt:light-dark(#f2f5fa,#0b1633);--paper:light-dark(#fff,#0e1a3a);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22305a);--blue:#0b1f4b;--blue2:#14306e;--mag:#e0115f;--magsoft:light-dark(#fde7ef,#3a1230);--chip:light-dark(#0b1f4b,#e8ecf6);--chipink:light-dark(#fff,#0b1f4b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;margin:0}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.05;text-wrap:balance;margin-bottom:10px}
-h2{font-size:24px;line-height:1.2;margin-bottom:10px}
-p{margin:0 0 12px;max-width:70ch}
-.top{background:var(--paper);border-bottom:1px solid var(--rule);padding:22px max(5vw,16px) 18px}
-.tab{width:56px;height:10px;background:var(--red);margin-bottom:16px}
-.top p{color:var(--mute);margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,12px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-form{background:var(--paper);padding:clamp(20px,4vw,40px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin-bottom:18px}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin-bottom:14px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.alt{background:var(--alt)}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin-bottom:28px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px 'Red Hat Text',sans-serif;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri,button.go{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);padding:0 max(5vw,16px)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px 0}
+.brand{font:700 18px 'Red Hat Display',sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--mag)}
+.links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+.links a{flex:none;text-decoration:none;opacity:.85;padding:10px 0}
+.links a:hover{opacity:1}
+nav .btn{min-height:40px}
+
+/* hero */
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1 em{font-style:normal;color:#ff6b9d}
+.hero .lede{color:#c9d3ec}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:14px;color:#c9d3ec}
+.proof b{color:#fff}
+.rings{position:relative;aspect-ratio:1/0.92;width:100%;max-width:520px;justify-self:center}
+.rings svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* why */
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.cmp th,.cmp td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp thead th{font:700 16px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink)}
+.cmp td:first-child{font-weight:600;width:22%}
+.cmp .us{background:var(--magsoft);padding-left:14px}
+.cmp thead .us{color:var(--mag);border-bottom-color:var(--mag)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.three div{border-top:3px solid var(--mag);padding-top:16px}
+.three p{color:var(--mute);margin:0}
+
+/* who / services / steps */
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.list li b{display:block;font-family:'Red Hat Display',sans-serif}
+.list li span{color:var(--mute);font-size:15px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin-top:12px}
+.svcs div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.svcs b{display:block;font-family:'Red Hat Display',sans-serif;margin-bottom:4px}
+.svcs span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;counter-reset:s}
+.steps div{position:relative;padding-top:52px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px 'Red Hat Display',sans-serif}
+.steps p{color:var(--mute);font-size:15px;margin:0}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.badge{background:var(--blue);color:#fff;padding:28px;border-radius:4px}
+.badge h3{font-size:24px}
+.badge p{color:#c9d3ec;margin-bottom:16px}
+.badge ul{margin:0;padding-left:18px;font-size:15px}
+.badge li{margin-bottom:6px}
+
+/* quote tool */
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:20px}
+form{background:var(--paper);padding:clamp(20px,4vw,36px);border:1px solid var(--rule)}
 fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:20px 0 8px}
 fieldset:first-of-type{border-top:0;padding-top:0}
-legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:10px;font-size:17px}
+legend{float:left;width:100%;font:700 17px 'Red Hat Display',sans-serif;padding:0;margin-bottom:10px}
 legend+*{clear:both}
 .hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label.f{display:block;font-size:14px;font-weight:500}
-input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;margin-top:4px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+input[type=text],input[type=email]{width:100%;font:16px 'Red Hat Text',sans-serif;min-height:46px;padding:8px 12px;margin-top:4px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;font-size:15px;cursor:pointer;background:var(--paper)}
-.chips input:checked+span{background:var(--slate);border-color:var(--slate);color:#fff}
-.chips input:focus-visible+span,input:focus-visible,button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-aside{position:sticky;top:16px;background:var(--paper);padding:22px;border-top:6px solid var(--red)}
-aside small{display:block;font-size:13px;color:var(--mute)}
-.big{font:600 clamp(36px,5vw,48px)/1.05 'Source Serif 4',Georgia,serif;margin:4px 0 2px;white-space:nowrap}
-.rows{margin:14px 0;font-size:14px}
-.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:7px 0}
+.chips input:checked+span{background:var(--chip);border-color:var(--chip);color:var(--chipink)}
+.chips input:focus-visible+span{outline:3px solid var(--mag);outline-offset:2px}
+.ex{border-left:5px solid var(--mag);background:var(--alt);padding:14px 16px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ex p{margin:0;flex:1 1 240px;font-size:15px}
+aside{position:sticky;top:80px;background:var(--blue);color:#fff;padding:24px}
+aside small{display:block;font-size:13px;color:#c9d3ec}
+.big{font:700 clamp(38px,5vw,50px)/1.05 'Red Hat Display',sans-serif;margin:4px 0 2px;white-space:nowrap}
+.rows{margin:16px 0;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.15);padding:7px 0}
 .rows b{font-weight:600;white-space:nowrap;text-align:right}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.warn{font-size:13px;background:var(--panel);padding:10px;margin-top:10px}
-button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
-button.go{background:var(--red);border-color:var(--red);color:#fff;width:100%;margin-top:12px}
-button:disabled{opacity:.5;cursor:not-allowed}
+aside .note{font-size:13px;color:#c9d3ec;margin:10px 0 0}
+.warn{font-size:13px;background:rgba(255,255,255,.1);padding:10px;margin-top:10px}
+aside button.go{width:100%;margin-top:12px}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+summary{cursor:pointer;font:600 17px 'Red Hat Display',sans-serif;padding:14px 0;list-style-position:outside}
+details p{color:var(--mute)}
+footer{background:var(--blue);color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+footer p{color:#c9d3ec;margin:0}
+footer .ct{display:flex;flex-direction:column;gap:4px;font-size:15px}
+
+/* proposal view */
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(4vw,12px);background:var(--paper);border-bottom:1px solid var(--rule)}
 .bar strong{margin-right:auto}
-.bar select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
-.bar .go{width:auto;margin:0}
+.bar select{font:500 15px 'Red Hat Text',sans-serif;min-height:46px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
 #msg{flex-basis:100%;font-size:13px;color:var(--mute);min-height:1em}
-#view2[hidden],#view1[hidden]{display:none}
+[hidden]{display:none!important}
+#view2{background:var(--alt);min-height:100vh}
+.req{max-width:860px;margin:24px auto 0;background:var(--magsoft);padding:clamp(18px,4vw,32px)}
+.req h2{font-size:22px}
+.req dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px}
+.req dt{font-weight:600}.req dd{margin:0}
+.req .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 .sheet{max-width:860px;margin:24px auto 64px;background:var(--paper);padding:clamp(24px,6vw,64px)}
+.sheet h1{font-size:clamp(28px,4.5vw,40px);margin-bottom:12px}
+.sheet h2{font-size:23px;margin-bottom:10px}
 .sheet section{border-top:1px solid var(--rule);padding:24px 0 6px;break-inside:avoid-page}
+.sheet .tab{width:56px;height:8px;background:var(--mag);margin-bottom:18px}
+.sheet .kicker{font-weight:600;color:var(--mag);margin-bottom:6px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:14px;color:var(--mute);margin-bottom:24px}
 .meta b{display:block;color:var(--ink);font-weight:600}
-.lead{font-size:18px}
-ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
-th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
-td:first-child{font-weight:600}
+.sheet .lead{font-size:18px}
+.sheet ul,.sheet ol{margin:0 0 12px;padding-left:22px}.sheet li{margin-bottom:6px}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+.sheet th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.sheet td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+.sheet td:first-child{font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap}
 .road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
-.ph{background:var(--panel);padding:16px;border-top:4px solid var(--slate)}
-.ph:last-child{border-top-color:var(--red)}
-.ph small{display:block;font-weight:600;color:var(--slate);font-size:13px}
-.ph h3{font-size:18px;margin:4px 0 8px}
+.ph{background:var(--alt);padding:16px;border-top:4px solid var(--blue2)}
+.ph:last-child{border-top-color:var(--mag)}
+.ph small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.ph h3{font-size:17px;margin:4px 0 8px}
 .ph p{font-size:14px;margin:0}
 .sign{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute)}
-.sign a{color:var(--slate)}
-.ex{background:var(--paper);border-left:6px solid var(--slate);padding:16px 18px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.ex p{margin:0;flex:1 1 260px;font-size:15px}.ex button{flex:none}
-.req{max-width:860px;margin:24px auto 0;background:var(--panel);padding:clamp(18px,4vw,32px)}.req h2{font-size:20px}.req dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px}.req dt{font-weight:600}.req dd{margin:0}
-@media(max-width:600px){.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}}
-.pdf{--paper:#fff;--ink:#121212;--mute:#5a6670;--rule:#d6dde2;--slate:#2e6f8e;--panel:#e3ecf0;margin:0!important;max-width:none!important;color:#121212;background:#fff}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}}
-@media(max-width:600px){.grid2,.meta,.road{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.sheet{margin:0}}
-@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}}
-@media print{.bar,.top,#view1,.req{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
+.sheet .note{font-size:13px;color:var(--mute)}
+.pdf{--paper:#fff;--alt:#f2f5fa;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
+
+@media(max-width:900px){.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.ring{transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <div id="view1">
-  <header class="top">
-    <div class="tab"></div>
-    <h1>Get a fractional CFO quote</h1>
-    <p>Answer a few questions about your company. The estimate updates as you go, and you can turn it into a full proposal to download as a PDF.</p>
-  </header>
-
-  <div class="wrap">
-    <form id="q" novalidate>
-      <div class="ex"><p><b>See an example.</b> A Finance Director request for a Venezuela operation with a US parent, taken from a LinkedIn hiring post.</p><button type="button" id="exbtn">Load example</button></div>
-      <fieldset>
-        <legend>About you</legend>
-        <div class="grid2">
-          <label class="f">Company name<input type="text" name="company" autocomplete="organization"></label>
-          <label class="f">Your name<input type="text" name="contact" autocomplete="name"></label>
-          <label class="f">Your role<input type="text" name="role" autocomplete="organization-title"></label>
-          <label class="f">Email<input type="email" name="email" autocomplete="email"></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Where does the business operate?</legend>
-        <div class="chips" data-name="country" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Industry</legend>
-        <div class="chips" data-name="industry" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Annual revenue</legend>
-        <div class="chips" data-name="rev" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Legal entities in scope</legend>
-        <div class="chips" data-name="ent" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Financial complexity</legend>
-        <p class="hint">Select all that apply.</p>
-        <div class="chips" data-name="cx" data-type="checkbox"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Reporting</legend>
-        <div class="chips" data-name="rep" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>What do you need help with?</legend>
-        <p class="hint">Select all that apply.</p>
-        <div class="chips" data-name="svc" data-type="checkbox"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>State of your finance function today</legend>
-        <div class="chips" data-name="state" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>When do you need to start?</legend>
-        <div class="chips" data-name="start" data-type="radio"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>On-site visits expected</legend>
-        <p class="hint">Service is delivered from Panama. Travel is billed separately, at cost.</p>
-        <div class="chips" data-name="travel" data-type="radio"></div>
-      </fieldset>
-    </form>
-
-    <aside aria-live="polite">
-      <small>Estimated monthly retainer</small>
-      <div class="big" id="fee">—</div>
-      <small id="sub">Pick at least one service to see a fee.</small>
-      <div class="rows" id="rows"></div>
-      <div id="extra"></div>
-      <button class="go" id="make" type="button" disabled>Generate proposal</button>
-      <p class="note">Indicative estimate in USD. Final fees are confirmed after a short scoping call.</p>
-    </aside>
+<nav>
+  <div class="in">
+    <a class="brand" href="#top">OnDemand <span>CFO</span></a>
+    <div class="links">
+      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn pri" href="#quote">Get a quote</a>
   </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="in">
+    <div>
+      <h1>The CFO who speaks <em>law and tax.</em></h1>
+      <p class="lede">Senior finance leadership from a CFO who is also a lawyer and an international tax specialist. On demand, by the day, delivered from Panama for companies across the Americas.</p>
+      <div class="cta">
+        <a class="btn pri" href="#quote">Get your quote in 2 minutes</a>
+        <button class="btn ghost" type="button" id="exbtn2">See an example proposal</button>
+      </div>
+      <div class="proof"><span><b>3M · Halliburton · Syngenta</b> alumni</span><span><b>LL.M.</b> Taxation, Miami Law</span><span><b>Lawyer + CPA</b> (Venezuela)</span></div>
+    </div>
+    <div class="rings" aria-hidden="false">
+      <svg viewBox="0 0 520 480" role="img" aria-label="Finance, law and tax overlap in one CFO">
+        <g fill="none" stroke-width="2">
+          <circle class="ring a" cx="260" cy="170" r="130" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/>
+          <circle class="ring b" cx="180" cy="305" r="130" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/>
+          <circle class="ring c" cx="340" cy="305" r="130" fill="rgba(224,17,95,.16)" stroke="#e0115f"/>
+        </g>
+        <circle cx="260" cy="262" r="46" fill="#e0115f"/>
+        <text x="260" y="258" text-anchor="middle" fill="#fff" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">OnDemand</text>
+        <text x="260" y="276" text-anchor="middle" fill="#fff" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">CFO</text>
+        <g font-family="Red Hat Text,sans-serif" fill="#fff">
+          <text x="260" y="88" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Finance</text>
+          <text x="260" y="112" text-anchor="middle" font-size="13" fill="#c9d3ec">Cash · reporting · budgets</text>
+          <text x="118" y="355" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Law</text>
+          <text x="118" y="378" text-anchor="middle" font-size="13" fill="#c9d3ec">Contracts · trusts</text>
+          <text x="118" y="396" text-anchor="middle" font-size="13" fill="#c9d3ec">entities</text>
+          <text x="402" y="355" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Tax</text>
+          <text x="402" y="378" text-anchor="middle" font-size="13" fill="#c9d3ec">Local · cross-border</text>
+          <text x="402" y="396" text-anchor="middle" font-size="13" fill="#c9d3ec">transfer pricing</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="why">
+  <div class="in">
+    <h2>Why OnDemand CFO instead of a regular CFO</h2>
+    <p class="lede">Most CFOs send legal and tax questions to outside counsel and wait. Ours answers them in the same meeting, and calls advisers only when a signature or opinion is needed.</p>
+    <table class="cmp stack">
+      <thead><tr><th></th><th class="us">OnDemand CFO</th><th>Full-time CFO</th><th>Typical fractional CFO</th></tr></thead>
+      <tbody>
+        <tr><td>Annual cost</td><td class="us">From about US$45,000, scaled to the days you need</td><td>US$300,000–500,000 fully loaded (US benchmark)</td><td>US$36,000–180,000</td></tr>
+        <tr><td>Legal training</td><td class="us">Qualified lawyer: contracts, entities, trusts, intercompany agreements</td><td>Rare; relies on counsel</td><td>Rare; relies on counsel</td></tr>
+        <tr><td>Tax depth</td><td class="us">Former Tax Director for the Americas; LL.M. in cross-border taxation</td><td>Relies on tax advisers</td><td>Relies on tax advisers</td></tr>
+        <tr><td>Hard markets</td><td class="us">Built for Latin America: dual currencies, inflation, sanctions licenses, US-parent reporting</td><td>Depends on the hire</td><td>Usually domestic, single-currency</td></tr>
+        <tr><td>Commitment</td><td class="us">Monthly retainer, 30 days' notice, can convert to full-time</td><td>Employment contract, severance</td><td>Monthly retainer</td></tr>
+        <tr><td>Time to start</td><td class="us">Within 2 weeks</td><td>Months of recruiting</td><td>A few weeks</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Cost ranges reflect 2026 US industry benchmarks for full-time and fractional CFOs; OnDemand CFO pricing comes from the quote tool below.</p>
+    <div class="three">
+      <div><h3>Fewer handoffs, lower legal bills</h3><p>Contract terms, entity questions and tax effects are settled at the finance table. Outside counsel gets a precise brief, not an open question.</p></div>
+      <div><h3>Risk priced in early</h3><p>Tax exposure, sanctions limits and contract risk show up in budgets, tenders and cash forecasts before they become surprises.</p></div>
+      <div><h3>Structures that hold up</h3><p>Intercompany loans and services, transfer pricing files, trusts and guarantees designed to survive an audit or a tax inspection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="who">
+  <div class="in two">
+    <div>
+      <h2>Who it's for</h2>
+      <p class="lede">Companies that need a senior finance leader with legal and tax judgment, but not a full-time executive salary.</p>
+    </div>
+    <ul class="list">
+      <li><b>Subsidiaries of foreign groups in Latin America</b><span>Local books and tax, plus US GAAP or IFRS reporting to the parent.</span></li>
+      <li><b>Operations in high-inflation, dual-currency markets</b><span>Treasury in USD and local currency, with exchange and inflation effects under control.</span></li>
+      <li><b>Companies working under sanctions licenses</b><span>Payments, contracts and counterparties kept inside the scope of each license.</span></li>
+      <li><b>Growing companies before their first CFO</b><span>Build the finance function, then hand over to a team you hired with confidence.</span></li>
+      <li><b>Interim cover</b><span>A CFO leaves, an audit or a deal is coming: senior cover from week two.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="in">
+    <h2>Services</h2>
+    <p class="lede">Pick what you need in the quote tool. Every engagement includes direct CFO counsel to your leadership.</p>
+    <div class="svcs" id="svcgrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Answer the questionnaire</h3><p>Ten quick questions. Your monthly estimate updates as you go.</p></div>
+      <div><h3>Get your proposal</h3><p>Scope, 90-day plan, fees and terms, ready to download as a PDF.</p></div>
+      <div><h3>Scoping call</h3><p>30 minutes to confirm priorities and the state of the books. Fees are then fixed.</p></div>
+      <div><h3>Start within 2 weeks</h3><p>Engagement letter signed, access granted, first cash forecast in the first month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="in about">
+    <div class="badge">
+      <h3>Danny Peña Segovia</h3>
+      <p>CEO and founder of AbaxGrid. Lawyer, Contador Público and international tax specialist.</p>
+      <ul id="creds"></ul>
+    </div>
+    <div>
+      <h2>A finance leader trained in three disciplines</h2>
+      <p>Danny has led tax and finance for multinational groups in oilfield services, industrial goods, agribusiness and real estate across the Americas. He has run treasury, reporting and compliance for multi-entity groups, structured trusts and intercompany financing, and managed transfer pricing documentation.</p>
+      <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for an international tax publisher.</p>
+      <p>Based in Panama, working in English, Spanish and Portuguese, in the same time zones as the US and Latin America.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="quote">
+  <div class="in">
+    <h2>Get your quote</h2>
+    <p class="lede">Answer a few questions. The estimate updates as you go, and you can turn it into a full proposal to download as a PDF.</p>
+    <div class="wrap">
+      <form id="q" novalidate>
+        <div class="ex"><p><b>See an example.</b> A Finance Director request for a Venezuela operation with a US parent, taken from a LinkedIn hiring post.</p><button type="button" id="exbtn">Load example</button></div>
+        <fieldset><legend>About you</legend>
+          <div class="grid2">
+            <label class="f">Company name<input type="text" name="company" autocomplete="organization"></label>
+            <label class="f">Your name<input type="text" name="contact" autocomplete="name"></label>
+            <label class="f">Your role<input type="text" name="role" autocomplete="organization-title"></label>
+            <label class="f">Email<input type="email" name="email" autocomplete="email"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Where does the business operate?</legend><div class="chips" data-name="country" data-type="radio"></div></fieldset>
+        <fieldset><legend>Industry</legend><div class="chips" data-name="industry" data-type="radio"></div></fieldset>
+        <fieldset><legend>Annual revenue</legend><div class="chips" data-name="rev" data-type="radio"></div></fieldset>
+        <fieldset><legend>Legal entities in scope</legend><div class="chips" data-name="ent" data-type="radio"></div></fieldset>
+        <fieldset><legend>Financial complexity</legend><p class="hint">Select all that apply.</p><div class="chips" data-name="cx" data-type="checkbox"></div></fieldset>
+        <fieldset><legend>Reporting</legend><div class="chips" data-name="rep" data-type="radio"></div></fieldset>
+        <fieldset><legend>What do you need help with?</legend><p class="hint">Select all that apply.</p><div class="chips" data-name="svc" data-type="checkbox"></div></fieldset>
+        <fieldset><legend>State of your finance function today</legend><div class="chips" data-name="state" data-type="radio"></div></fieldset>
+        <fieldset><legend>When do you need to start?</legend><div class="chips" data-name="start" data-type="radio"></div></fieldset>
+        <fieldset><legend>On-site visits expected</legend><p class="hint">Service is delivered from Panama. Travel is billed separately, at cost.</p><div class="chips" data-name="travel" data-type="radio"></div></fieldset>
+      </form>
+      <aside aria-live="polite">
+        <small>Estimated monthly retainer</small>
+        <div class="big" id="fee">—</div>
+        <small id="sub">Pick at least one service to see a fee.</small>
+        <div class="rows" id="rows"></div>
+        <div id="extra"></div>
+        <button class="go" id="make" type="button" disabled>Generate proposal</button>
+        <p class="note">Indicative estimate in USD. Final fees are confirmed after a short scoping call.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in" style="max-width:860px">
+    <h2>Questions</h2>
+    <details><summary>Where is the work done?</summary><p>From Panama, remotely, in US and Latin American business hours. Site visits are scheduled as needed.</p></details>
+    <details><summary>Who pays for travel?</summary><p>Travel is covered separately by the client at cost (flights, lodging, ground transport and per diem) and is not part of the retainer.</p></details>
+    <details><summary>Do you replace our lawyers and tax advisers?</summary><p>No. Legal and tax judgment is applied inside finance decisions, so you need outside advisers less often and brief them better. Formal legal opinions and filings that require a local licence stay with your counsel.</p></details>
+    <details><summary>How are fees set?</summary><p>A monthly retainer in USD based on days per month, with a day rate that reflects complexity. Extra days are billed at the same rate. A performance bonus of up to 15% of annual fees can be tied to agreed KPIs.</p></details>
+    <details><summary>What is the commitment?</summary><p>An initial term of 6 months, then month to month with 30 days' notice. The role can convert to full-time by mutual agreement, with no conversion fee.</p></details>
+    <details><summary>Is our information kept confidential?</summary><p>Yes. Every engagement includes a confidentiality agreement and a conflict-of-interest declaration.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div><div class="brand" style="font-size:22px">OnDemand <span style="color:var(--mag)">CFO</span></div><p>by AbaxGrid · The CFO who speaks law and tax.</p></div>
+    <div class="ct"><span>danny@abaxgrid.com</span><span>+507 6330-0677</span><a href="https://www.linkedin.com/in/dannypenasegovia/">LinkedIn</a></div>
+  </div>
+</footer>
 </div>
 
 <div id="view2" hidden>
   <div class="bar">
-    <button id="back" type="button">← Edit answers</button>
+    <button id="back" type="button">← Back to the site</button>
     <strong>Proposal</strong>
     <select id="size" aria-label="Paper size"><option value="letter">Letter</option><option value="a4">A4</option></select>
     <button id="pdf" class="go" type="button">Download PDF</button>
@@ -195,12 +378,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
   const PROVIDER = {
     name: 'Danny Peña Segovia',
     firm: 'OnDemand CFO by AbaxGrid',
-    title: 'Fractional CFO · Venezuelan CPA and lawyer · LL.M. in Taxation (Miami Law)',
+    title: 'Fractional CFO · lawyer, Contador Público and international tax specialist · LL.M. in Taxation (Miami Law)',
     email: 'danny@abaxgrid.com',
     phone: '+507 6330-0677',
     linkedin: 'https://www.linkedin.com/in/dannypenasegovia/',
     base: 'Panama',
     credentials: [
+      'Lawyer (Colegio de Abogados de Venezuela) and Contador Público (Colegio de Contadores Públicos de Venezuela)',
       'Former Tax Director for the Americas and CFO for a multinational real estate and hospitality group with three Panamanian entities',
       'Senior tax and finance roles at 3M, Halliburton (oilfield services) and Syngenta; led tax for all of Latin America at 3M',
       'Venezuelan Contador Público colegiado and lawyer; taught undergraduate and postgraduate taxation at Universidad de Carabobo',
@@ -316,11 +500,11 @@ td.n,th.n{text-align:right;white-space:nowrap}
     if (P.build) plan.push(['Set-up phase', 'First 3 months', P.build.days + ' days per month', usd(P.build.fee)]);
     plan.push([P.build ? 'Ongoing retainer' : 'Monthly retainer', P.build ? 'From month 4' : 'From month 1', P.days + ' days per month', usd(P.fee)]);
     const travel = P.trips ? 'Travel to the client site (about ' + find('travel', A.travel)[1].toLowerCase() + ') is covered separately by the client and is not included in the retainer: flights, lodging, ground transport and per diem.' : 'No on-site visits are planned. Any travel requested later is covered separately by the client and not included in the retainer.';
-    return '<div class="tab"></div>' +
+    return '<div class="tab"></div><div class="kicker">The CFO who speaks law and tax</div>' +
       '<h1>Fractional CFO Proposal: ' + co + '</h1>' +
       '<div class="meta"><div><b>Prepared for</b>' + who + ', ' + co + '</div><div><b>Prepared by</b>' + esc(PROVIDER.name) + ', ' + esc(PROVIDER.firm) + '</div><div><b>Date</b>' + todayStr() + '</div><div><b>Engagement</b>Fractional CFO, delivered from ' + esc(PROVIDER.base) + '; professional services contract in USD</div></div>' +
       '<section><h2>Executive summary</h2><p class="lead">We propose a fractional CFO engagement of ' + P.days + ' days per month for ' + usd(P.fee) + ' per month, covering ' + svcs.length + ' finance ' + (svcs.length === 1 ? 'area' : 'areas') + '.</p>' +
-      '<p>You get senior CFO judgment at a fraction of a full-time cost, with a direct line to your leadership. The engagement scales up or down with your needs and can convert to a full-time role.</p>' +
+      '<p>You get a senior CFO who is also a lawyer and an international tax specialist, so contract, entity and tax questions are handled inside finance decisions, with a direct line to your leadership, at a fraction of a full-time cost. The engagement scales with your needs and can convert to a full-time role.</p>' +
       (P.build ? '<p>Because your finance function needs set-up work, the first 3 months run at ' + P.build.days + ' days per month (' + usd(P.build.fee) + '), then step down to the ongoing retainer.</p>' : '') + '</section>' +
       '<section><h2>Your situation</h2><ul>' + situ.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
       '<section><h2>Scope of services</h2><table class="stack"><thead><tr><th>Area</th><th>Deliverable</th><th>Cadence</th></tr></thead><tbody>' + svcs.map(s => '<tr><td>' + s[1] + '</td><td>' + s[3] + '</td><td>' + s[4] + '</td></tr>').join('') + '<tr><td>CFO leadership</td><td>Direct counsel to the CEO or VP, finance strategy and decision support</td><td>Ongoing</td></tr></tbody></table></section>' +
@@ -362,13 +546,17 @@ td.n,th.n{text-align:right;white-space:nowrap}
     reqEl.innerHTML = on ? '<h2>Request summary</h2><dl>' + EXAMPLE.summary.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl><p class="note">Shown on screen only. The PDF contains the proposal below.</p>' : '';
   };
   const openProposal = isExample => { if (!P) return; doc.innerHTML = buildDoc(); showSummary(isExample); v1.hidden = true; v2.hidden = false; say(''); window.scrollTo(0, 0); };
+  document.getElementById('svcgrid').innerHTML = Q.svc.map(s => '<div><b>' + s[1] + '</b><span>' + s[3] + '</span></div>').join('');
+  document.getElementById('creds').innerHTML = PROVIDER.credentials.map(c => '<li>' + esc(c) + '</li>').join('');
+  document.getElementById('exbtn2').addEventListener('click', () => document.getElementById('exbtn').click());
   document.getElementById('exbtn').addEventListener('click', () => { fill(EXAMPLE.answers); for (const k of ['company','contact','role','email']) form.elements[k].value = EXAMPLE.answers[k]; update(); openProposal(true); });
 
   const v1 = document.getElementById('view1'), v2 = document.getElementById('view2'), doc = document.getElementById('doc'), msg = document.getElementById('msg');
   const say = t => { msg.textContent = t; };
   makeBtn.addEventListener('click', () => openProposal(false));
-  if (location.hash === '#example') document.getElementById('exbtn').click();
-  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; window.scrollTo(0, 0); });
+  const route = () => { if (location.hash === '#example') document.getElementById('exbtn').click(); };
+  route(); window.addEventListener('hashchange', route);
+  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; document.getElementById('quote').scrollIntoView(); });
 
   // Downloads: Claude artifact capability when present, plain browser download otherwise
   let dl = null;
