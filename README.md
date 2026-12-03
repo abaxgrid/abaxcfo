@@ -6,7 +6,7 @@ Sections: hero, why OnDemand CFO vs a regular CFO (comparison with full-time and
 
 A prospective client answers a short questionnaire (company, country, industry, revenue, entities, complexity, reporting, services, current state of finance, start date, site visits). The page estimates a monthly retainer as they go and builds a full proposal they can download as a PDF.
 
-Open `index.html#example` to see a worked example based on a LinkedIn hiring post for a Finance Director of a Venezuela operation with a US parent.
+Open `index.html#example` to see a worked example based on a generic Finance Director request for a Venezuela operation with a US parent.
 
 ## How the fee is calculated
 

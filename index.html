@@ -64,6 +64,8 @@ nav .btn{min-height:40px}
 .cmp .us{background:var(--magsoft);padding-left:14px}
 .cmp thead .us{color:var(--mag);border-bottom-color:var(--mag)}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
+.sub{background:var(--blue);color:#fff}.sub .lede,.sub .list li span,.sub .src{color:#c9d3ec}.sub .list li{border-bottom-color:rgba(255,255,255,.15)}.tag{display:inline-block;background:var(--mag);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:14px}
+.subh{font-size:22px;margin:40px 0 4px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}.four div{border-top:3px solid var(--mag);padding-top:14px}.four b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px;margin-bottom:4px}.four span{color:#c9d3ec;font-size:15px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -166,8 +168,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .sheet .note{font-size:13px;color:var(--mute)}
 .pdf{--paper:#fff;--alt:#f2f5fa;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
-@media(max-width:900px){.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -181,7 +183,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="in">
     <a class="brand" href="#top">OnDemand <span>CFO</span></a>
     <div class="links">
-      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#substance">Panama substance</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn pri" href="#quote">Get a quote</a>
   </div>
@@ -234,6 +236,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <tr><td>Legal training</td><td class="us">Qualified lawyer: contracts, entities, trusts, intercompany agreements</td><td>Rare; relies on counsel</td><td>Rare; relies on counsel</td></tr>
         <tr><td>Tax depth</td><td class="us">Former Tax Director for the Americas; LL.M. in cross-border taxation</td><td>Relies on tax advisers</td><td>Relies on tax advisers</td></tr>
         <tr><td>Hard markets</td><td class="us">Built for Latin America: dual currencies, inflation, sanctions licenses, US-parent reporting</td><td>Depends on the hire</td><td>Usually domestic, single-currency</td></tr>
+        <tr><td>Panama substance (Law 526)</td><td class="us">Based in Panama: applicability review, substance plan and annual file</td><td>Depends on the hire</td><td>Rarely covered</td></tr>
         <tr><td>Commitment</td><td class="us">Monthly retainer, 30 days' notice, can convert to full-time</td><td>Employment contract, severance</td><td>Monthly retainer</td></tr>
         <tr><td>Time to start</td><td class="us">Within 2 weeks</td><td>Months of recruiting</td><td>A few weeks</td></tr>
       </tbody>
@@ -258,8 +261,36 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <li><b>Operations in high-inflation, dual-currency markets</b><span>Treasury in USD and local currency, with exchange and inflation effects under control.</span></li>
       <li><b>Companies working under sanctions licenses</b><span>Payments, contracts and counterparties kept inside the scope of each license.</span></li>
       <li><b>Growing companies before their first CFO</b><span>Build the finance function, then hand over to a team you hired with confidence.</span></li>
+      <li><b>Panamanian entities of multinational groups</b><span>Holding, financing and IP companies that must prove economic substance under Law 526.</span></li>
       <li><b>Interim cover</b><span>A CFO leaves, an audit or a deal is coming: senior cover from week two.</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="band sub" id="substance">
+  <div class="in">
+    <div class="two">
+      <div>
+        <p class="tag">Panama · Law 526 of 2026</p>
+        <h2>Ready for Panama's economic substance rules</h2>
+        <p class="lede">From fiscal year 2027, Panamanian entities of multinational groups must prove real substance in Panama to keep foreign passive income untaxed. Without it, that income is taxed at 15%.</p>
+      </div>
+      <div>
+        <ul class="list">
+          <li><b>Who is covered</b><span>Companies and private interest foundations incorporated or domiciled in Panama, part of a multinational group, earning foreign-source passive income such as dividends, interest, royalties and capital gains. Maritime and regulated financial entities follow their own rules.</span></li>
+          <li><b>What must be shown</b><span>Adequate people, premises, assets and operating expenses in Panama, with decisions on the income-generating assets taken in Panama, plus annual reporting to the tax authority.</span></li>
+          <li><b>What is at stake</b><span>A 15% tax on the net foreign passive income, plus possible fines, surcharges and interest.</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="subh">How OnDemand CFO helps</h3>
+    <div class="four">
+      <div><b>Applicability review</b><span>Map the group, the Panamanian entities and each income stream to see who is in scope.</span></div>
+      <div><b>Gap assessment</b><span>Compare current people, premises, expenses and governance against the requirements.</span></div>
+      <div><b>Substance plan</b><span>Board and decision-making in Panama, local resources and costs, aligned with transfer pricing and SEM or EMMA regimes.</span></div>
+      <div><b>Annual file and report</b><span>Evidence kept year-round and the annual substance report prepared for filing.</span></div>
+    </div>
+    <p class="src">Based on Law 526 of 28 May 2026 and its implementing regulations. A lawyer and tax specialist reads the rules; an on-the-ground CFO in Panama helps put the substance in place.</p>
   </div>
 </section>
 
@@ -305,7 +336,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <p class="lede">Answer a few questions. The estimate updates as you go, and you can turn it into a full proposal to download as a PDF.</p>
     <div class="wrap">
       <form id="q" novalidate>
-        <div class="ex"><p><b>See an example.</b> A Finance Director request for a Venezuela operation with a US parent, taken from a LinkedIn hiring post.</p><button type="button" id="exbtn">Load example</button></div>
+        <div class="ex"><p><b>See an example.</b> A Finance Director request for an oil and gas services operation in Venezuela with a US parent, based on a real hiring post.</p><button type="button" id="exbtn">Load example</button></div>
         <fieldset><legend>About you</legend>
           <div class="grid2">
             <label class="f">Company name<input type="text" name="company" autocomplete="organization"></label>
@@ -346,6 +377,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <details><summary>Do you replace our lawyers and tax advisers?</summary><p>No. Legal and tax judgment is applied inside finance decisions, so you need outside advisers less often and brief them better. Formal legal opinions and filings that require a local licence stay with your counsel.</p></details>
     <details><summary>How are fees set?</summary><p>A monthly retainer in USD based on days per month, with a day rate that reflects complexity. Extra days are billed at the same rate. A performance bonus of up to 15% of annual fees can be tied to agreed KPIs.</p></details>
     <details><summary>What is the commitment?</summary><p>An initial term of 6 months, then month to month with 30 days' notice. The role can convert to full-time by mutual agreement, with no conversion fee.</p></details>
+    <details><summary>Does Panama's economic substance law apply to us?</summary><p>It applies to Panamanian companies and foundations that belong to a multinational group and earn foreign-source passive income, from fiscal year 2027. An applicability review maps your entities and income streams and tells you whether you are in scope and what is missing.</p></details>
     <details><summary>Is our information kept confidential?</summary><p>Yes. Every engagement includes a confidentiality agreement and a conflict-of-interest declaration.</p></details>
   </div>
 </section>
@@ -411,6 +443,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       ['cmp','Sanctions and anti-corruption compliance',1,'Counterparty and payment screening process, compliance controls and records','Ongoing'],
       ['aud','External audit coordination',0.5,'Audit calendar, PBC lists, single point of contact for auditors','Annual'],
       ['brd','Board, parent or investor reporting',0.5,'Monthly or quarterly management pack and KPI dashboard','Monthly / quarterly'],
+      ['sub','Panama economic substance (Law 526)',1,'Applicability review, gap assessment, substance plan, evidence file and annual substance report','Annual / ongoing'],
       ['bld','Build or restructure the finance function',1,'Chart of accounts, policies, systems review, hiring and training of staff','First 90 days']
     ],
     state: [['ok','Team in place, books up to date',1,0],['pt','Partly in place, some backlog',1.1,1.25],['no','Starting from scratch',1.15,1.5]],
@@ -528,15 +561,15 @@ td.n,th.n{text-align:right;white-space:nowrap}
       '<div class="sign"><span><b>' + esc(PROVIDER.name) + '</b></span><span>' + esc(PROVIDER.email) + '</span><span>' + esc(PROVIDER.phone) + '</span><a href="' + esc(PROVIDER.linkedin) + '">LinkedIn</a></div></section>';
   };
 
-  // ---- Worked example: Luis Diaz's LinkedIn post (Finance Director, Venezuela operation) ----
+  // ---- Worked example: generic Finance Director request (Venezuela operation, US parent) ----
   const EXAMPLE = {
-    answers: { company: 'Venezuela operation (US parent)', contact: 'Luis Diaz', role: 'Hiring manager', email: '', country: 've', industry: 'og', rev: 'm', ent: '1', cx: ['fx2','inf','ofac','par'], rep: 'us', svc: ['tre','col','tax','acc','bud','tnd','cmp','aud','brd'], state: 'pt', start: 'mo', travel: '1' },
+    answers: { company: 'Oilfield services company (Venezuela)', contact: '', role: '', email: '', country: 've', industry: 'og', rev: 'm', ent: '1', cx: ['fx2','inf','ofac','par'], rep: 'us', svc: ['tre','col','tax','acc','bud','tnd','cmp','aud','brd'], state: 'pt', start: 'mo', travel: '1' },
     summary: [
-      ['Source', 'LinkedIn post by Luis Diaz, hiring a Finance Director for a Venezuela operation of a US parent company'],
+      ['Request', 'Finance Director for the Venezuela operation of a US parent company in oil and gas services'],
       ['Context', 'Two currencies (USD and bolívares), high inflation, OFAC licenses, oil and gas operators as clients'],
       ['They need', 'Treasury and 13-week forecast; local and US banks; invoicing and collections; SENIAT VAT, income tax and withholdings; VEN-NIF books and US GAAP reporting; budget control; tender pricing (margins, IRR, cash flow); OFAC, sanctions and anti-corruption support; external audits'],
       ['Requirements', 'Venezuelan CPA, 10+ years in finance with 5+ in management, oil and gas and multinational experience, fluent English, advanced Excel and modeling'],
-      ['They offer', 'Professional services contract in USD, performance and milestone bonuses, direct line to the Vice President'],
+      ['They offer', 'Professional services contract in USD, performance and milestone bonuses, direct reporting to senior management'],
       ['Assumed here', 'Revenue of US$2M–10M, one legal entity and a finance function partly in place (not stated in the post); one site visit per quarter']
     ]
   };
