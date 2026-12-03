@@ -1,8 +1,8 @@
-# OnDemand CFO
+# Abax CFO
 
-Website for OnDemand CFO by AbaxGrid: the CFO who speaks law and tax.
+Website for Abax CFO by AbaxGrid: the CFO who speaks law and tax.
 
-Sections: hero, why OnDemand CFO vs a regular CFO (comparison with full-time and typical fractional CFOs), who it's for, services, how it works, about, a quote and proposal generator, FAQ and contact.
+Sections: hero, why Abax CFO vs a regular CFO (comparison with full-time and typical fractional CFOs), who it's for, services, how it works, about, a quote and proposal generator, FAQ and contact.
 
 A prospective client answers a short questionnaire (company, country, industry, revenue, entities, complexity, reporting, services, current state of finance, start date, site visits). The page estimates a monthly retainer as they go and builds a full proposal they can download as a PDF.
 
