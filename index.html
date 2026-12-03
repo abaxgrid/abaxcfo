@@ -88,6 +88,7 @@ nav .btn{min-height:40px}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.who{display:flex;flex-direction:column;align-items:center}.portrait{position:relative;margin:0;width:min(100%,340px);aspect-ratio:1;z-index:1}.portrait::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--mag)}.portrait img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 18px 40px rgba(11,31,58,.25)}.who .badge{width:100%;margin-top:-90px;padding-top:112px}
 .badge{background:var(--blue);color:#fff;padding:28px;border-radius:4px}
 .badge h3{font-size:24px}
 .badge p{color:#c9d3ec;margin-bottom:16px}
@@ -166,6 +167,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ph h3{font-size:17px;margin:4px 0 8px}
 .ph p{font-size:14px;margin:0}
 .sign{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute)}
+.pwho{display:flex;gap:16px;align-items:center;margin-bottom:10px}.pwho img{flex:none;width:84px;height:84px;border-radius:50%}.pwho p{margin:0}
 .sheet .note{font-size:13px;color:var(--mute)}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
@@ -443,10 +445,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
 
 <section class="band" id="about">
   <div class="in about">
+    <div class="who">
+    <figure class="portrait"><img src="assets/portrait.png" alt="Portrait of Danny Peña Segovia" width="360" height="360"></figure>
     <div class="badge">
       <h3>Danny Peña Segovia</h3>
       <p>CEO and founder of AbaxGrid. Lawyer, Contador Público and international tax specialist.</p>
       <ul id="creds"></ul>
+    </div>
     </div>
     <div>
       <h2>A finance leader trained in three disciplines</h2>
@@ -547,7 +552,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       'Lawyer (Colegio de Abogados de Venezuela) and Contador Público (Colegio de Contadores Públicos de Venezuela)',
       'Former Tax Director for the Americas and CFO for a multinational real estate and hospitality group with three Panamanian entities',
       'Senior tax and finance roles at 3M, Halliburton (oilfield services) and Syngenta; led tax for all of Latin America at 3M',
-      'Venezuelan Contador Público colegiado and lawyer; taught undergraduate and postgraduate taxation at Universidad de Carabobo',
+      'Taught undergraduate and postgraduate taxation at Universidad de Carabobo',
       'US GAAP reporting (including ASC 740 and ASC 450), IFRS and local GAAP; transfer pricing (Local File, Master File, CbCR)',
       'Founder of Energy Gazette: Venezuela Edition, an energy-sector intelligence publication'
     ]
@@ -698,7 +703,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       (P.build ? '<p>Because your finance function needs set-up work, the first 3 months run at ' + P.build.days + ' days per month (' + usd(P.build.fee) + '), then step down to the ongoing retainer.</p>' : '') + '</section>' +
       '<section><h2>Your situation</h2><ul>' + situ.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
       '<section><h2>Scope of services</h2><table class="stack"><thead><tr><th>Area</th><th>Deliverable</th><th>Cadence</th></tr></thead><tbody>' + svcs.map(s => '<tr><td>' + s[1] + '</td><td>' + s[3] + '</td><td>' + s[4] + '</td></tr>').join('') + '<tr><td>CFO leadership</td><td>Direct counsel to the CEO or VP, finance strategy and decision support</td><td>Ongoing</td></tr></tbody></table></section>' +
-      '<section><h2>Who you work with</h2><p><b>' + esc(PROVIDER.name) + '</b>, ' + esc(PROVIDER.title) + '.</p><ul>' + PROVIDER.credentials.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></section>' +
+      '<section><h2>Who you work with</h2><div class="pwho"><img src="assets/portrait.png" alt="" width="84" height="84"><p><b>' + esc(PROVIDER.name) + '</b>, ' + esc(PROVIDER.title) + '.</p></div><ul>' + PROVIDER.credentials.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></section>' +
       '<section><h2>First 90 days</h2><p>By day 90 you have a working cash forecast, a reliable monthly close and a documented control framework.</p><div class="road">' +
       '<div class="ph"><small>Days 1–30</small><h3>Diagnose and stabilize</h3><p>Review books, bank accounts, tax filings and contracts. Launch the cash forecast and clear urgent items.</p></div>' +
       '<div class="ph"><small>Days 31–60</small><h3>Control and report</h3><p>Close calendar, reporting package, approval matrix and compliance checks.</p></div>' +
