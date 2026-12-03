@@ -88,7 +88,7 @@ nav .btn{min-height:40px}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.who{display:flex;flex-direction:column;align-items:center}.portrait{position:relative;margin:0;width:min(100%,340px);aspect-ratio:1;z-index:1}.portrait::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--mag)}.portrait img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 18px 40px rgba(11,31,58,.25)}.who .badge{width:100%;margin-top:-90px;padding-top:112px}
+.who{display:flex;flex-direction:column;align-items:center}.portrait{position:relative;margin:0;width:min(100%,340px);aspect-ratio:1;z-index:1}.portrait::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--mag)}.portrait img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 18px 40px rgba(11,31,58,.25)}.who .badge{width:100%;margin-top:-90px;padding-top:112px}.who .badge p{margin:0}.credgrid{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.credgrid li{border-top:3px solid var(--mag);padding:12px 0 16px}.credgrid b{display:block;font-family:'Red Hat Display',sans-serif;font-size:16px}.credgrid span{display:block;color:var(--mute);font-size:14px}.memb{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.memb small{flex-basis:100%;color:#c9d3ec;font-size:12px;margin-bottom:2px}.memb span{font-size:13px;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:3px 10px}.about{align-items:center}
 .badge{background:var(--blue);color:#fff;padding:28px;border-radius:4px}
 .badge h3{font-size:24px}
 .badge p{color:#c9d3ec;margin-bottom:16px}
@@ -172,7 +172,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
 @media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:600px){.credgrid{grid-template-columns:minmax(0,1fr)}.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -450,7 +450,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="badge">
       <h3>Danny Peña Segovia</h3>
       <p>CEO and founder of AbaxGrid. Lawyer, Contador Público and international tax specialist.</p>
-      <ul id="creds"></ul>
+      <div class="memb"><small>Professional memberships</small><span>IFA Panamá</span><span>Colegio de CPA de Panamá</span><span>AVDT</span><span>IBDT</span><span>CEPAVEN</span></div>
     </div>
     </div>
     <div>
@@ -458,6 +458,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <p>Danny has led tax and finance for multinational groups in oilfield services, industrial goods, agribusiness and real estate across the Americas. He has run treasury, reporting and compliance for multi-entity groups, structured trusts and intercompany financing, and managed transfer pricing documentation.</p>
       <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for an international tax publisher.</p>
       <p>Based in Panama, working in English, Spanish and Portuguese, in the same time zones as the US and Latin America.</p>
+      <ul class="credgrid" id="creds"></ul>
     </div>
   </div>
 </section>
@@ -746,7 +747,15 @@ td.n,th.n{text-align:right;white-space:nowrap}
   };
   const openProposal = isExample => { if (!P) return; doc.innerHTML = buildDoc(); showSummary(isExample); v1.hidden = true; v2.hidden = false; say(''); window.scrollTo(0, 0); };
   document.getElementById('svcgrid').innerHTML = Q.svc.map(s => '<div><b>' + s[1] + '</b><span>' + s[3] + '</span></div>').join('');
-  document.getElementById('creds').innerHTML = PROVIDER.credentials.map(c => '<li>' + esc(c) + '</li>').join('');
+  const CREDS = [
+    ['Lawyer and Contador Público', 'Colegio de Abogados and Colegio de Contadores Públicos, Venezuela'],
+    ['Tax Director, Americas and CFO', 'Multinational real estate and hospitality group, three Panamanian entities'],
+    ['3M · Halliburton · Syngenta', 'Senior tax and finance roles; led tax for all of Latin America at 3M'],
+    ['US GAAP · IFRS · transfer pricing', 'ASC 740 and 450; Local File, Master File and CbCR'],
+    ['Taught taxation', 'Undergraduate and postgraduate courses, Universidad de Carabobo'],
+    ['Founder, Energy Gazette', 'Energy-sector intelligence on Venezuela']
+  ];
+  document.getElementById('creds').innerHTML = CREDS.map(c => '<li><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></li>').join('');
   document.getElementById('exbtn2').addEventListener('click', () => document.getElementById('exbtn').click());
   document.getElementById('exbtn').addEventListener('click', () => { fill(EXAMPLE.answers); for (const k of ['company','contact','role','email']) form.elements[k].value = EXAMPLE.answers[k]; update(); openProposal(true); });
 
