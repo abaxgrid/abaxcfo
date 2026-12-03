@@ -12,9 +12,9 @@
 /* VOICE: senior advisory firm, confident and precise, no hype
    IDEA: three disciplines in one seat: finance, law and tax overlap in one CFO
    PICTURE: three overlapping rings in the hero with OnDemand CFO at the centre
-   COLOUR and TYPE: oxford blue #0b1f4b bands, white panels, magenta #e0115f accent; Red Hat Display + Red Hat Text
+   COLOUR and TYPE: deep navy #0b1f3a bands, white panels, crimson #b0123b accent; Red Hat Display + Red Hat Text
    LAYOUT: blue hero, white sections divided by rules, quote tool with sticky estimate, blue footer */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--alt:light-dark(#f2f5fa,#0b1633);--paper:light-dark(#fff,#0e1a3a);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22305a);--blue:#0b1f4b;--blue2:#14306e;--mag:#e0115f;--magsoft:light-dark(#fde7ef,#3a1230);--chip:light-dark(#0b1f4b,#e8ecf6);--chipink:light-dark(#fff,#0b1f4b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06111f);--alt:light-dark(#f3f5f9,#0b1a30);--paper:light-dark(#fff,#0d1c33);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22344f);--blue:#0b1f3a;--blue2:#16325a;--mag:#b0123b;--magsoft:light-dark(#f8e7ec,#34111f);--chip:light-dark(#0b1f3a,#e8ecf6);--chipink:light-dark(#fff,#0b1f3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -48,12 +48,12 @@ nav .btn{min-height:40px}
 /* hero */
 .hero{background:var(--blue);color:#fff}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
-.hero h1 em{font-style:normal;color:#ff6b9d}
+.hero h1 em{font-style:normal;color:#ff8fa6}
 .hero .lede{color:#c9d3ec}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:14px;color:#c9d3ec}
 .proof b{color:#fff}
-.rings{position:relative;aspect-ratio:1/0.92;width:100%;max-width:520px;justify-self:center}
+.rings{position:relative;aspect-ratio:440/420;width:100%;max-width:520px;justify-self:center}
 .rings svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* why */
@@ -67,6 +67,8 @@ nav .btn{min-height:40px}
 .sub{background:var(--blue);color:#fff}.sub .lede,.sub .list li span,.sub .src{color:#c9d3ec}.sub .list li{border-bottom-color:rgba(255,255,255,.15)}.tag{display:inline-block;background:var(--mag);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:14px}
 .subh{font-size:22px;margin:40px 0 4px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}.four div{border-top:3px solid var(--mag);padding-top:14px}.four b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px;margin-bottom:4px}.four span{color:#c9d3ec;font-size:15px}
 .desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'d1 . d2' '. core .' 'd3 . d4';gap:28px 14px;margin-top:28px;max-width:900px;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px)),linear-gradient(to top right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px))}.desk{background:var(--paper);border:1px solid var(--rule);padding:16px;border-radius:4px}.desk b,.core b{display:block;font-family:'Red Hat Display',sans-serif;font-size:18px;margin-bottom:4px}.desk span{color:var(--mute);font-size:14px}.d1{grid-area:d1}.d2{grid-area:d2}.d3{grid-area:d3}.d4{grid-area:d4}.core{grid-area:core;background:var(--mag);color:#fff;padding:20px;border-radius:4px;text-align:center;align-self:center}.core span{font-size:14px}
+.chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}.chev div{background:var(--blue);color:#fff;padding:18px 28px 20px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}.chev div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:22px}.chev div:last-child{background:var(--mag)}.chev b{display:block;font-family:'Red Hat Display',sans-serif;font-size:19px;margin-bottom:6px}.chev span{font-size:14px;color:#d5dcec;display:block}.chev div:last-child span{color:#fbe3e9}
+#transformation .four span{color:var(--mute)}#transformation .subh{margin-top:48px}#transformation .subh+p{color:var(--mute)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -167,11 +169,11 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ph p{font-size:14px;margin:0}
 .sign{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute)}
 .sheet .note{font-size:13px;color:var(--mute)}
-.pdf{--paper:#fff;--alt:#f2f5fa;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
+.pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
-@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
-@media(prefers-reduced-motion:no-preference){.ring{transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
+@media(max-width:900px){.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
 </style>
@@ -184,7 +186,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="in">
     <a class="brand" href="#top">OnDemand <span>CFO</span></a>
     <div class="links">
-      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#transformation">Transformation</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn pri" href="#quote">Get a quote</a>
   </div>
@@ -202,24 +204,39 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <div class="proof"><span><b>3M · Halliburton · Syngenta</b> alumni</span><span><b>LL.M.</b> Taxation, Miami Law</span><span><b>Lawyer + CPA</b> (Venezuela)</span></div>
     </div>
     <div class="rings" aria-hidden="false">
-      <svg viewBox="0 0 520 480" role="img" aria-label="Finance, law and tax overlap in one CFO">
-        <g fill="none" stroke-width="2">
-          <circle class="ring a" cx="260" cy="170" r="130" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/>
-          <circle class="ring b" cx="180" cy="305" r="130" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)"/>
-          <circle class="ring c" cx="340" cy="305" r="130" fill="rgba(224,17,95,.16)" stroke="#e0115f"/>
+      <svg viewBox="40 20 440 420" role="img" aria-label="Finance, law and tax overlap in one CFO">
+        <defs>
+          <radialGradient id="core-g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#d7345c"/><stop offset="1" stop-color="#b0123b"/></radialGradient>
+        </defs>
+        <g stroke-width="1.5">
+          <circle class="ring a" cx="260" cy="175" r="130" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.7)"/>
+          <circle class="ring b" cx="195" cy="287.5" r="130" fill="rgba(127,166,255,.10)" stroke="#8fb0ff"/>
+          <circle class="ring c" cx="325" cy="287.5" r="130" fill="rgba(176,18,59,.22)" stroke="#e0566f"/>
         </g>
-        <circle cx="260" cy="262" r="46" fill="#e0115f"/>
-        <text x="260" y="258" text-anchor="middle" fill="#fff" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">OnDemand</text>
-        <text x="260" y="276" text-anchor="middle" fill="#fff" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="15">CFO</text>
-        <g font-family="Red Hat Text,sans-serif" fill="#fff">
-          <text x="260" y="88" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Finance</text>
-          <text x="260" y="112" text-anchor="middle" font-size="13" fill="#c9d3ec">Cash · reporting · budgets</text>
-          <text x="118" y="355" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Law</text>
-          <text x="118" y="378" text-anchor="middle" font-size="13" fill="#c9d3ec">Contracts · trusts</text>
-          <text x="118" y="396" text-anchor="middle" font-size="13" fill="#c9d3ec">entities</text>
-          <text x="402" y="355" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="700" font-size="22">Tax</text>
-          <text x="402" y="378" text-anchor="middle" font-size="13" fill="#c9d3ec">Local · cross-border</text>
-          <text x="402" y="396" text-anchor="middle" font-size="13" fill="#c9d3ec">transfer pricing</text>
+        <circle cx="260" cy="250" r="54" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+        <circle cx="260" cy="250" r="44" fill="url(#core-g)"/>
+        <g font-family="Red Hat Display,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
+          <text x="260" y="246" font-size="14">OnDemand</text>
+          <text x="260" y="264" font-size="14">CFO</text>
+          <text x="260" y="92" font-size="22">Finance</text>
+          <text x="128" y="322" font-size="22">Law</text>
+          <text x="392" y="322" font-size="22">Tax</text>
+        </g>
+        <g font-family="Red Hat Text,sans-serif" font-size="12.5" fill="#c9d3ec" text-anchor="middle">
+          <text x="260" y="112">Cash · reporting</text>
+          <text x="260" y="128">budgets</text>
+          <text x="128" y="342">Contracts · trusts</text>
+          <text x="128" y="358">entities</text>
+          <text x="392" y="342">Local · cross-border</text>
+          <text x="392" y="358">transfer pricing</text>
+        </g>
+        <g font-family="Red Hat Text,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">
+          <text x="176" y="198">Deals and</text>
+          <text x="176" y="213">structuring</text>
+          <text x="344" y="198">Tax-efficient</text>
+          <text x="344" y="213">cash</text>
+          <text x="260" y="336">Compliance</text>
+          <text x="260" y="351" font-weight="400" fill="#c9d3ec">AML · substance</text>
         </g>
       </svg>
     </div>
@@ -238,6 +255,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <tr><td>Tax depth</td><td class="us">Former Tax Director for the Americas; LL.M. in cross-border taxation</td><td>Relies on tax advisers</td><td>Relies on tax advisers</td></tr>
         <tr><td>Hard markets</td><td class="us">Built for Latin America: dual currencies, inflation, sanctions licenses, US-parent reporting</td><td>Depends on the hire</td><td>Usually domestic, single-currency</td></tr>
         <tr><td>Panama substance (Law 526)</td><td class="us">Based in Panama: applicability review, substance plan and annual file</td><td>Depends on the hire</td><td>Rarely covered</td></tr>
+        <tr><td>Finance transformation</td><td class="us">Processes, systems, controls and team redesigned end to end, with legal and tax built in</td><td>Often too busy running the month</td><td>Advice, rarely delivery</td></tr>
         <tr><td>AML compliance</td><td class="us">Owns the program across operations, finance, legal and tax</td><td>Often left to operations or legal</td><td>Rarely covered</td></tr>
         <tr><td>Commitment</td><td class="us">Monthly retainer, 30 days' notice, can convert to full-time</td><td>Employment contract, severance</td><td>Monthly retainer</td></tr>
         <tr><td>Time to start</td><td class="us">Within 2 weeks</td><td>Months of recruiting</td><td>A few weeks</td></tr>
@@ -321,6 +339,34 @@ td.n,th.n{text-align:right;white-space:nowrap}
         <li><b>Compliance officer support</b><span>Backing for your designated compliance officer, staff training and records kept ready for review.</span></li>
         <li><b>Inspection readiness</b><span>Self-review against the supervisor's checklist and a remediation plan before the visit, linked to sanctions screening.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="transformation">
+  <div class="in">
+    <p class="tag">Finance transformation and excellence</p>
+    <h2>A finance function that runs itself</h2>
+    <p class="lede">Most finance teams spend their month chasing data, fixing spreadsheets and closing late. We redesign how finance works, from processes and systems to controls and people, so the numbers arrive on time and leadership can act on them.</p>
+    <div class="chev">
+      <div><b>Assess</b><span>Map processes, systems, controls and team; benchmark the close and find the bottlenecks.</span></div>
+      <div><b>Design</b><span>Target operating model, chart of accounts, approval matrix, ERP and automation roadmap.</span></div>
+      <div><b>Implement</b><span>Lead ERP selection and rollout, automate reconciliations and reporting, train the team.</span></div>
+      <div><b>Sustain</b><span>KPI dashboards, monthly close discipline, controls testing and continuous improvement.</span></div>
+    </div>
+    <div class="four" style="margin-top:36px">
+      <div><b>Faster close</b><span>A monthly close calendar with clear owners, reconciliations and review steps.</span></div>
+      <div><b>Right systems</b><span>ERP, banking, invoicing and expense tools chosen for your size, not sold to you.</span></div>
+      <div><b>Controls that fit</b><span>Approval limits, segregation of duties and policies auditors and parents accept.</span></div>
+      <div><b>Decision-ready reporting</b><span>Management pack and dashboards built on the numbers leadership actually uses.</span></div>
+    </div>
+    <h3 class="subh">Finance excellence: a stronger local team</h3>
+    <p>Transformation only lasts if your own people can run it. Every engagement leaves the local team more capable than it found it, so you depend less on outside help over time.</p>
+    <div class="four">
+      <div><b>Skills assessment</b><span>Map each role against what the function needs and set a development plan per person.</span></div>
+      <div><b>Hands-on coaching</b><span>Work side by side on the close, cash forecast, tax filings and reporting until the team owns them.</span></div>
+      <div><b>Playbooks and training</b><span>Written procedures, checklists and short trainings in Spanish and English the team keeps using.</span></div>
+      <div><b>Hiring and handover</b><span>Define roles, interview candidates and hand over step by step as the team takes the lead.</span></div>
     </div>
   </div>
 </section>
@@ -477,7 +523,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
       ['brd','Board, parent or investor reporting',0.5,'Monthly or quarterly management pack and KPI dashboard','Monthly / quarterly'],
       ['aml','AML compliance program',1.5,'Risk assessment, AML manual, client and beneficial-owner due diligence, monitoring, training and inspection readiness','Ongoing'],
       ['sub','Panama economic substance (Law 526)',1,'Applicability review, gap assessment, substance plan, evidence file and annual substance report','Annual / ongoing'],
-      ['bld','Build or restructure the finance function',1,'Chart of accounts, policies, systems review, hiring and training of staff','First 90 days']
+      ['trf','Finance transformation',2,'Process redesign, ERP and automation roadmap and rollout, close acceleration, controls, KPI dashboards and local team upskilling','Project, 3–9 months'],
+      ['bld','Build or restructure the finance function',1,'Chart of accounts, policies, systems review, hiring and training of staff','First 90 days'],
+      ['up','Local team development',1,'Skills assessment, coaching on the close and reporting, playbooks, training and handover','Monthly']
     ],
     state: [['ok','Team in place, books up to date',1,0],['pt','Partly in place, some backlog',1.1,1.25],['no','Starting from scratch',1.15,1.5]],
     start: [['now','Within 2 weeks',0.05],['mo','Within a month',0],['fl','Flexible',0]],
