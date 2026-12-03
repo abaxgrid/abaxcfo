@@ -67,7 +67,7 @@ nav .btn{min-height:40px}
 .roi-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:4px;margin:8px 0 28px}.roi-f .t{font:700 26px 'Red Hat Display',sans-serif;color:#8fc2ff}.roi-f .eq{font-size:24px}.frac{display:inline-flex;flex-direction:column;align-items:center;font:600 18px 'Red Hat Display',sans-serif}.frac span:first-child{border-bottom:2px solid #fff;padding:0 6px 4px}.frac span:last-child{padding-top:4px}.note2{flex-basis:100%;font-size:14px;color:#c9d3ec}
 .kpi{width:100%;border-collapse:collapse;font-size:15px}.kpi th{text-align:left;font:700 15px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}.kpi td{border-bottom:1px solid var(--rule);padding:11px 14px 11px 0;vertical-align:top}.kpi td:first-child{font-weight:600;color:var(--magtx);white-space:nowrap}.kpi td:nth-child(2){font-weight:600}.kpi td:nth-child(3){color:var(--mute)}
 .hint2{color:var(--mute);margin-top:-2px}.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}.roi-in{display:grid;gap:12px}.roi-out{background:var(--blue);color:#fff;padding:24px}.roi-out small{color:#c9d3ec;font-size:13px}.roi-out .note{font-size:13px;color:#c9d3ec;margin:10px 0 0}.roi-out .rows div{border-bottom-color:rgba(255,255,255,.15)}
-.links a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 #8fc2ff}.subbar{background:var(--alt);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px);position:sticky;top:61px;z-index:9}.subbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 0}.subt{font:700 18px 'Red Hat Display',sans-serif;margin-right:8px}.pills{display:flex;gap:8px;overflow-x:auto;padding:2px}.pills a{flex:none;text-decoration:none;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;border:1px solid var(--rule);background:var(--paper)}.pills a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tiles a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--mag);padding:20px;border-radius:4px;transition:transform .15s}.tiles a:hover{transform:translateY(-2px)}.tiles b{font:700 18px 'Red Hat Display',sans-serif}.tiles span{color:var(--mute);font-size:15px;flex:1}.tiles i{font-style:normal;font-weight:600;color:var(--magtx);font-size:14px}.cta{background:var(--alt);border-top:1px solid var(--rule)}.cta .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.cta h2{margin-bottom:6px}.cta p{color:var(--mute);margin:0}html{scroll-padding-top:130px}
+.links a[aria-current=true]{opacity:1;box-shadow:inset 0 -3px 0 #8fc2ff}.links{align-items:center}.dd{position:relative}.dd>a::after{content:'▾';font-size:11px;margin-left:5px;opacity:.7}.dd .menu{display:none;position:absolute;top:100%;left:-14px;min-width:230px;background:var(--blue2);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px;box-shadow:0 14px 30px rgba(0,0,0,.3);z-index:20}.dd .menu a{display:block;padding:10px 12px;border-radius:6px;opacity:.9}.dd .menu a:hover{background:rgba(255,255,255,.08);opacity:1}.dd:hover .menu,.dd:focus-within .menu{display:block}@media(min-width:601px){.links{overflow:visible}}.subbar{background:var(--alt);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px);position:sticky;top:61px;z-index:9}.subbar .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 0}.subt{font:700 18px 'Red Hat Display',sans-serif;margin-right:8px}.pills{display:flex;gap:8px;overflow-x:auto;padding:2px}.pills a{flex:none;text-decoration:none;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;border:1px solid var(--rule);background:var(--paper)}.pills a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tiles a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--mag);padding:20px;border-radius:4px;transition:transform .15s}.tiles a:hover{transform:translateY(-2px)}.tiles b{font:700 18px 'Red Hat Display',sans-serif}.tiles span{color:var(--mute);font-size:15px;flex:1}.tiles i{font-style:normal;font-weight:600;color:var(--magtx);font-size:14px}.cta{background:var(--alt);border-top:1px solid var(--rule)}.cta .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.cta h2{margin-bottom:6px}.cta p{color:var(--mute);margin:0}html{scroll-padding-top:72px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -173,7 +173,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.subbar{top:0;position:static}.subt{display:none}.credgrid{grid-template-columns:minmax(0,1fr)}.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:600px){.dd>a::after{display:none}.dd .menu{display:none!important}.tiles{grid-template-columns:minmax(0,1fr)}.subbar{top:0;position:static}.subt{display:none}.credgrid{grid-template-columns:minmax(0,1fr)}.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -185,14 +185,19 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div id="view1">
 <nav>
   <div class="in">
-    <a class="brand" href="#home">OnDemand <span>CFO</span></a>
-    <div class="links"><a href="#home" data-tab="home">Home</a><a href="#about" data-tab="about">About</a><a href="#services" data-tab="services">Services</a><a href="#how" data-tab="method">How we work</a></div>
-    <a class="btn pri" href="#quote" data-tab="quote">Get a quote</a>
+    <a class="brand" href="#top">OnDemand <span>CFO</span></a>
+    <div class="links">
+      <a href="#top" data-g="g-home">Home</a>
+      <a href="#about" data-g="g-about">About</a>
+      <div class="dd"><a href="#services" data-g="g-services">Services</a><div class="menu"><a href="#services">Overview</a><a href="#transformation">Finance transformation</a><a href="#substance">Panama substance</a><a href="#aml">AML compliance</a></div></div>
+      <div class="dd"><a href="#how" data-g="g-method">How we work</a><div class="menu"><a href="#how">Process</a><a href="#kpis">KPIs and ROI</a><a href="#faq">FAQ</a></div></div>
+    </div>
+    <a class="btn pri" href="#quote">Get a quote</a>
   </div>
 </nav>
 
 <main>
-<div class="tabp" data-tab="home">
+<div class="tabp" data-tab="home" id="g-home">
 <header class="hero band" id="top">
   <div class="in">
     <div>
@@ -289,10 +294,31 @@ td.n,th.n{text-align:right;white-space:nowrap}
 </section>
 </div>
 
-<div class="tabp" data-tab="services" hidden>
-<div class="subbar"><div class="in"><span class="subt">Services</span><div class="pills"><a href="#services" data-sub="services">Overview</a><a href="#transformation" data-sub="transformation">Transformation</a><a href="#substance" data-sub="substance">Panama substance</a><a href="#aml" data-sub="aml">AML compliance</a></div></div></div>
+<div class="tabp" data-tab="about" id="g-about">
+<section class="band" id="about">
+  <div class="in about">
+    <div class="who">
+    <figure class="portrait"><img src="assets/portrait.png" alt="Portrait of Danny Peña Segovia" width="360" height="360"></figure>
+    <div class="badge">
+      <h3>Danny Peña Segovia</h3>
+      <p>CEO and founder of AbaxGrid. Lawyer, Contador Público and international tax specialist.</p>
+      <div class="memb"><small>Professional memberships</small><span>IFA Panamá</span><span>Colegio de CPA de Panamá</span><span>AVDT</span><span>IBDT</span><span>CEPAVEN</span></div>
+    </div>
+    </div>
+    <div>
+      <h2>A finance leader trained in three disciplines</h2>
+      <p>Danny has led tax and finance for multinational groups in oilfield services, industrial goods, agribusiness and real estate across the Americas. He has run treasury, reporting and compliance for multi-entity groups, structured trusts and intercompany financing, and managed transfer pricing documentation.</p>
+      <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for IBFD's Tax News Service.</p>
+      <p>Based in Panama, working in English, Spanish and Portuguese, in the same time zones as the US and Latin America.</p>
+      <ul class="credgrid" id="creds"></ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="tabp" data-tab="services" id="g-services">
 <div class="subp" data-sub="services">
-<section class="band" id="services">
+<section class="band alt" id="services">
   <div class="in">
     <h2>Services</h2>
     <p class="lede">Pick what you need in the quote tool. Every engagement includes direct CFO counsel to your leadership.</p>
@@ -300,7 +326,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 
-<section class="band alt" id="who">
+<section class="band" id="who">
   <div class="in two">
     <div>
       <h2>Who it's for</h2>
@@ -318,8 +344,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 </div>
-<div class="subp" data-sub="transformation" hidden>
-<section class="band" id="transformation">
+<div class="subp" data-sub="transformation">
+<section class="band alt" id="transformation">
   <div class="in">
     <p class="tag">Finance transformation and excellence</p>
     <h2>A finance function that runs itself</h2>
@@ -347,7 +373,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 </div>
-<div class="subp" data-sub="substance" hidden>
+<div class="subp" data-sub="substance">
 <section class="band sub" id="substance">
   <div class="in">
     <div class="two">
@@ -375,7 +401,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 </div>
-<div class="subp" data-sub="aml" hidden>
+<div class="subp" data-sub="aml">
 <section class="band" id="aml">
   <div class="in">
     <p class="tag">AML compliance</p>
@@ -406,10 +432,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 </div>
 </div>
 
-<div class="tabp" data-tab="method" hidden>
-<div class="subbar"><div class="in"><span class="subt">How we work</span><div class="pills"><a href="#how" data-sub="how">Process</a><a href="#kpis" data-sub="kpis">KPIs and ROI</a><a href="#faq" data-sub="faq">FAQ</a></div></div></div>
+<div class="tabp" data-tab="method" id="g-method">
 <div class="subp" data-sub="how">
-<section class="band" id="how">
+<section class="band alt" id="how">
   <div class="in">
     <h2>How it works</h2>
     <div class="steps">
@@ -421,7 +446,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 </div>
-<div class="subp" data-sub="kpis" hidden>
+<div class="subp" data-sub="kpis">
 <section class="band" id="kpis">
   <div class="in">
     <p class="tag">KPIs and ROI</p>
@@ -470,8 +495,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 </div>
-<div class="subp" data-sub="faq" hidden>
-<section class="band" id="faq">
+<div class="subp" data-sub="faq">
+<section class="band alt" id="faq">
   <div class="in" style="max-width:860px">
     <h2>Questions</h2>
     <details><summary>Where is the work done?</summary><p>From Panama, remotely, in US and Latin American business hours. Site visits are scheduled as needed.</p></details>
@@ -487,29 +512,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 </div>
 </div>
 
-<div class="tabp" data-tab="about" hidden>
-<section class="band" id="about">
-  <div class="in about">
-    <div class="who">
-    <figure class="portrait"><img src="assets/portrait.png" alt="Portrait of Danny Peña Segovia" width="360" height="360"></figure>
-    <div class="badge">
-      <h3>Danny Peña Segovia</h3>
-      <p>CEO and founder of AbaxGrid. Lawyer, Contador Público and international tax specialist.</p>
-      <div class="memb"><small>Professional memberships</small><span>IFA Panamá</span><span>Colegio de CPA de Panamá</span><span>AVDT</span><span>IBDT</span><span>CEPAVEN</span></div>
-    </div>
-    </div>
-    <div>
-      <h2>A finance leader trained in three disciplines</h2>
-      <p>Danny has led tax and finance for multinational groups in oilfield services, industrial goods, agribusiness and real estate across the Americas. He has run treasury, reporting and compliance for multi-entity groups, structured trusts and intercompany financing, and managed transfer pricing documentation.</p>
-      <p>He holds an LL.M. in taxation of cross-border investment from the University of Miami School of Law, taught taxation at Universidad de Carabobo, and writes on Latin American tax developments for IBFD's Tax News Service.</p>
-      <p>Based in Panama, working in English, Spanish and Portuguese, in the same time zones as the US and Latin America.</p>
-      <ul class="credgrid" id="creds"></ul>
-    </div>
-  </div>
-</section>
-</div>
-
-<div class="tabp" data-tab="quote" hidden>
+<div class="tabp" data-tab="quote" id="g-quote">
 <section class="band" id="quote">
   <div class="in">
     <h2>Get your quote</h2>
@@ -550,8 +553,6 @@ td.n,th.n{text-align:right;white-space:nowrap}
 </section>
 </div>
 </main>
-
-<section class="band cta" id="cta"><div class="in"><div><h2>See what it would cost</h2><p>Ten quick questions, an instant estimate and a proposal you can download.</p></div><a class="btn pri" href="#quote">Get a quote</a></div></section>
 
 <footer class="band">
   <div class="in">
@@ -802,32 +803,19 @@ td.n,th.n{text-align:right;white-space:nowrap}
   const v1 = document.getElementById('view1'), v2 = document.getElementById('view2'), doc = document.getElementById('doc'), msg = document.getElementById('msg');
   const say = t => { msg.textContent = t; };
   makeBtn.addEventListener('click', () => openProposal(false));
-  // ---- Tabs and sub-tabs, routed on the URL hash ----
-  const ROUTES = { home: ['home'], top: ['home'], why: ['home', null, 'why'], explore: ['home', null, 'explore'],
-    services: ['services', 'services'], who: ['services', 'services', 'who'], transformation: ['services', 'transformation'], substance: ['services', 'substance'], aml: ['services', 'aml'],
-    method: ['method', 'how'], how: ['method', 'how'], kpis: ['method', 'kpis'], faq: ['method', 'faq'],
-    about: ['about'], quote: ['quote'] };
-  const showTab = (tab, sub, anchor) => {
-    for (const p of document.querySelectorAll('.tabp')) p.hidden = p.dataset.tab !== tab;
-    const tp = document.querySelector('.tabp[data-tab="' + tab + '"]');
-    if (sub) for (const p of tp.querySelectorAll('.subp')) p.hidden = p.dataset.sub !== sub;
-    for (const a of document.querySelectorAll('nav [data-tab]')) a.toggleAttribute('aria-current', false), a.dataset.tab === tab && a.setAttribute('aria-current', 'page');
-    for (const a of tp.querySelectorAll('.pills a')) a.dataset.sub === sub ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-    document.getElementById('cta').hidden = tab === 'quote';
-    const go = () => anchor ? document.getElementById(anchor).scrollIntoView({ behavior: 'instant' }) : window.scrollTo({ top: 0, behavior: 'instant' });
-    lastGo = go; go(); requestAnimationFrame(() => setTimeout(go, 0));
-  };
+  // ---- Routing (example proposal) and scroll spy for the menu ----
   const route = () => {
-    const h = location.hash.slice(1);
-    if (h === 'example') { showTab('quote'); document.getElementById('exbtn').click(); return; }
-    if (!v2.hidden) { v2.hidden = true; v1.hidden = false; }
-    const r = ROUTES[h] || ROUTES.home;
-    showTab(r[0], r[1] || null, r[2]);
+    if (location.hash === '#example') { document.getElementById('exbtn').click(); return; }
+    if (!v2.hidden) { v2.hidden = true; v1.hidden = false; const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'instant' }); }
   };
-  let lastGo = null;
   route(); window.addEventListener('hashchange', route);
-  window.addEventListener('load', () => { if (lastGo) setTimeout(lastGo, 0); });
-  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; if (location.hash === '#quote') route(); else location.hash = 'quote'; });
+  const navTop = [...document.querySelectorAll('.links [data-g]')];
+  const spy = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) for (const a of navTop) a.setAttribute('aria-current', String(a.dataset.g === e.target.id));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const id of ['g-home', 'g-about', 'g-services', 'g-method', 'g-quote']) spy.observe(document.getElementById(id));
+  for (const m of document.querySelectorAll('.dd .menu a')) m.addEventListener('click', () => m.blur());
+  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; document.getElementById('quote').scrollIntoView({ behavior: 'instant' }); });
 
   // Downloads: Claude artifact capability when present, plain browser download otherwise
   let dl = null;
