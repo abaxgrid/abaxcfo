@@ -64,6 +64,9 @@ nav .btn{min-height:40px}
 .desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'d1 . d2' '. core .' 'd3 . d4';gap:28px 14px;margin-top:28px;max-width:900px;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px)),linear-gradient(to top right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px))}.desk{background:var(--paper);border:1px solid var(--rule);padding:16px;border-radius:4px}.desk b,.core b{display:block;font-family:'Red Hat Display',sans-serif;font-size:18px;margin-bottom:4px}.desk span{color:var(--mute);font-size:14px}.d1{grid-area:d1}.d2{grid-area:d2}.d3{grid-area:d3}.d4{grid-area:d4}.core{grid-area:core;background:var(--mag);color:#fff;padding:20px;border-radius:4px;text-align:center;align-self:center}.core span{font-size:14px}
 .chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}.chev div{background:var(--blue);color:#fff;padding:18px 28px 20px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}.chev div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:22px}.chev div:last-child{background:var(--mag)}.chev b{display:block;font-family:'Red Hat Display',sans-serif;font-size:19px;margin-bottom:6px}.chev span{font-size:14px;color:#d5dcec;display:block}.chev div:last-child span{color:#fbe3e9}
 #transformation .four span{color:var(--mute)}#transformation .subh{margin-top:48px}#transformation .subh+p{color:var(--mute)}
+.roi-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:4px;margin:8px 0 28px}.roi-f .t{font:700 26px 'Red Hat Display',sans-serif;color:#ff8fa6}.roi-f .eq{font-size:24px}.frac{display:inline-flex;flex-direction:column;align-items:center;font:600 18px 'Red Hat Display',sans-serif}.frac span:first-child{border-bottom:2px solid #fff;padding:0 6px 4px}.frac span:last-child{padding-top:4px}.note2{flex-basis:100%;font-size:14px;color:#c9d3ec}
+.kpi{width:100%;border-collapse:collapse;font-size:15px}.kpi th{text-align:left;font:700 15px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}.kpi td{border-bottom:1px solid var(--rule);padding:11px 14px 11px 0;vertical-align:top}.kpi td:first-child{font-weight:600;color:var(--mag);white-space:nowrap}.kpi td:nth-child(2){font-weight:600}.kpi td:nth-child(3){color:var(--mute)}
+.hint2{color:var(--mute);margin-top:-2px}.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}.roi-in{display:grid;gap:12px}.roi-out{background:var(--blue);color:#fff;padding:24px}.roi-out small{color:#c9d3ec;font-size:13px}.roi-out .note{font-size:13px;color:#c9d3ec;margin:10px 0 0}.roi-out .rows div{border-bottom-color:rgba(255,255,255,.15)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
 .three p{color:var(--mute);margin:0}
@@ -166,8 +169,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .sheet .note{font-size:13px;color:var(--mute)}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
-@media(max-width:900px){.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kpi td:first-child{white-space:normal}.roi-f .t{font-size:22px}.frac{font-size:15px}.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -181,7 +184,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="in">
     <a class="brand" href="#top">OnDemand <span>CFO</span></a>
     <div class="links">
-      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#transformation">Transformation</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      <a href="#why">Why us</a><a href="#who">Who it's for</a><a href="#transformation">Transformation</a><a href="#substance">Panama substance</a><a href="#aml">AML</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#kpis">KPIs</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn pri" href="#quote">Get a quote</a>
   </div>
@@ -390,6 +393,54 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </div>
 </section>
 
+<section class="band alt" id="kpis">
+  <div class="in">
+    <p class="tag">KPIs and ROI</p>
+    <h2>How success is measured</h2>
+    <p class="lede">Every engagement starts with a scorecard agreed in month one. It measures the business and it measures us: our performance bonus depends on the same KPIs.</p>
+    <div class="roi-f" aria-label="ROI equals value created minus fees, divided by fees">
+      <span class="t">ROI</span><span class="eq">=</span>
+      <span class="frac"><span>Value created − Fees</span><span>Fees</span></span>
+      <span class="note2">Value created = savings + cash released × cost of capital + risk avoided + time freed</span>
+    </div>
+    <table class="kpi stack">
+      <thead><tr><th>Value driver</th><th>KPI</th><th>How it is measured</th><th>Example target</th></tr></thead>
+      <tbody>
+        <tr><td>Savings</td><td>Outside legal and tax fees</td><td>Annual spend on counsel and advisers vs. prior year</td><td>Lower spend, sharper briefs</td></tr>
+        <tr><td>Savings</td><td>Penalties, surcharges and interest</td><td>Amounts assessed by tax and regulatory authorities</td><td>Zero</td></tr>
+        <tr><td>Cash</td><td>Days sales outstanding (DSO)</td><td>Receivables ÷ revenue × days, monthly</td><td>Down by an agreed number of days</td></tr>
+        <tr><td>Cash</td><td>Cash forecast accuracy</td><td>13-week forecast vs. actual cash, rolling</td><td>Within an agreed band, e.g. ±5%</td></tr>
+        <tr><td>Speed</td><td>Monthly close</td><td>Business days from month end to reporting package</td><td>10 business days or fewer</td></tr>
+        <tr><td>Speed</td><td>Reporting on time</td><td>Packages to the board, parent or lenders by deadline</td><td>100%</td></tr>
+        <tr><td>Risk</td><td>Filings on time</td><td>Tax returns, substance and AML reports filed by due date</td><td>100%</td></tr>
+        <tr><td>Risk</td><td>Audit and inspection findings</td><td>Material findings from auditors and supervisors</td><td>None material</td></tr>
+        <tr><td>Team</td><td>Local team ownership</td><td>Share of close, forecast and filings done by the local team</td><td>Rising every quarter</td></tr>
+      </tbody>
+    </table>
+    <h3 class="subh">Estimate your ROI</h3>
+    <p class="hint2">Sample figures shown. Replace them with your own; the retainer comes from your quote when you have one.</p>
+    <div class="calc">
+      <form id="roi" class="roi-in" novalidate>
+        <label class="f">Monthly retainer (US$)<input type="text" inputmode="decimal" name="fee" value="7500"></label>
+        <label class="f">Outside legal and tax fees avoided per year (US$)<input type="text" inputmode="decimal" name="adv" value="30000"></label>
+        <label class="f">Penalties and surcharges avoided per year (US$)<input type="text" inputmode="decimal" name="pen" value="15000"></label>
+        <div class="grid2">
+          <label class="f">Working capital released (US$)<input type="text" inputmode="decimal" name="wc" value="400000"></label>
+          <label class="f">Cost of capital (% per year)<input type="text" inputmode="decimal" name="coc" value="12"></label>
+          <label class="f">Finance hours freed per month<input type="text" inputmode="decimal" name="hrs" value="60"></label>
+          <label class="f">Cost per hour (US$)<input type="text" inputmode="decimal" name="rate" value="25"></label>
+        </div>
+      </form>
+      <div class="roi-out" aria-live="polite">
+        <small>Return on investment, year one</small>
+        <div class="big" id="roiPct">—</div>
+        <div class="rows" id="roiRows"></div>
+        <p class="note">Illustrative only. Actual value depends on your starting point and is tracked in the monthly scorecard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="about">
   <div class="in about">
     <div class="badge">
@@ -575,8 +626,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 
   const feeEl = document.getElementById('fee'), subEl = document.getElementById('sub'), rowsEl = document.getElementById('rows'), extraEl = document.getElementById('extra'), makeBtn = document.getElementById('make');
   let A = read(), P = null;
+  const onUpdate = [];
   const update = () => {
-    A = read(); P = price(A);
+    A = read(); P = price(A); onUpdate.forEach(f => f());
     try { localStorage.setItem('odcfo', JSON.stringify(A)); } catch (e) {}
     makeBtn.disabled = !P;
     if (!P) { feeEl.textContent = '—'; subEl.textContent = 'Pick at least one service to see a fee.'; rowsEl.innerHTML = ''; extraEl.innerHTML = ''; return; }
@@ -595,6 +647,31 @@ td.n,th.n{text-align:right;white-space:nowrap}
   form.addEventListener('input', update); form.addEventListener('change', update);
   try { const s = JSON.parse(localStorage.getItem('odcfo') || 'null'); fill(s || DEF); } catch (e) { fill(DEF); }
   update();
+
+  // ---- ROI calculator ----
+  const roiForm = document.getElementById('roi'), roiPct = document.getElementById('roiPct'), roiRows = document.getElementById('roiRows');
+  let roiFeeTouched = false;
+  const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; };
+  const calcRoi = () => {
+    const f = Object.fromEntries(new FormData(roiForm));
+    const fees = num(f.fee) * 12;
+    const parts = [['Outside fees avoided', num(f.adv)], ['Penalties avoided', num(f.pen)], ['Cash released × cost of capital', num(f.wc) * num(f.coc) / 100], ['Finance time freed', num(f.hrs) * num(f.rate) * 12]];
+    const value = parts.reduce((a, p) => a + p[1], 0);
+    if (!fees) { roiPct.textContent = '—'; roiRows.innerHTML = '<div><span>Enter a monthly retainer</span><b></b></div>'; return; }
+    const roi = (value - fees) / fees;
+    roiPct.textContent = (roi >= 0 ? '+' : '') + Math.round(roi * 100) + '%';
+    const payback = value > 0 ? fees / (value / 12) : null;
+    roiRows.innerHTML = parts.map(p => '<div><span>' + p[0] + '</span><b>' + usd(p[1]) + '</b></div>').join('') +
+      '<div><span><strong>Value created</strong></span><b>' + usd(value) + '</b></div>' +
+      '<div><span>Fees (12 months)</span><b>' + usd(fees) + '</b></div>' +
+      '<div><span>Net value</span><b>' + usd(value - fees) + '</b></div>' +
+      '<div><span>Payback</span><b>' + (payback ? (payback <= 12 ? payback.toFixed(1) + ' months' : 'over 12 months') : '—') + '</b></div>';
+  };
+  roiForm.addEventListener('input', e => { if (e.target.name === 'fee') roiFeeTouched = true; calcRoi(); });
+  roiForm.addEventListener('submit', e => e.preventDefault());
+  const syncRoiFee = () => { if (!roiFeeTouched && P) { roiForm.elements.fee.value = P.fee; calcRoi(); } };
+  onUpdate.push(syncRoiFee);
+  syncRoiFee(); calcRoi();
 
   // ---- Proposal ----
   const todayStr = () => new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -626,6 +703,10 @@ td.n,th.n{text-align:right;white-space:nowrap}
       '<div class="ph"><small>Days 1–30</small><h3>Diagnose and stabilize</h3><p>Review books, bank accounts, tax filings and contracts. Launch the cash forecast and clear urgent items.</p></div>' +
       '<div class="ph"><small>Days 31–60</small><h3>Control and report</h3><p>Close calendar, reporting package, approval matrix and compliance checks.</p></div>' +
       '<div class="ph"><small>Days 61–90</small><h3>Plan and scale</h3><p>Budget, pricing templates, audit readiness and a staffing plan.</p></div></div></section>' +
+      '<section><h2>How success is measured</h2><p>We agree a scorecard in month one and report on it monthly. Return on the engagement is tracked as (value created − fees) ÷ fees, where value covers savings, cash released, risk avoided and time freed.</p>' +
+      '<table class="stack"><thead><tr><th>Driver</th><th>KPI</th><th>Example target</th></tr></thead><tbody>' +
+      [['Savings','Outside legal and tax fees; penalties and surcharges','Lower spend; zero penalties'],['Cash','DSO and 13-week forecast accuracy','Agreed reduction; within an agreed band'],['Speed','Monthly close and on-time reporting','10 business days or fewer; 100%'],['Risk','Filings on time; audit and inspection findings','100%; none material'],['Team','Share of core tasks run by the local team','Rising every quarter']].map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') +
+      '</tbody></table><p class="note">The performance bonus of up to 15% of annual fees is assessed against these KPIs.</p></section>' +
       '<section><h2>Fees and terms</h2><table class="stack"><thead><tr><th>Phase</th><th>Period</th><th>Time</th><th class="n">Monthly fee</th></tr></thead><tbody>' + plan.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="n">' + r[3] + '</td></tr>').join('') + '</tbody></table>' +
       '<ul><li><b>Delivery.</b> Services delivered from ' + esc(PROVIDER.base) + ', remotely, with travel as needed.</li>' +
       '<li><b>Retainer.</b> Invoiced monthly in advance, paid in USD by wire within 10 days.</li>' +
