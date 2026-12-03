@@ -14,7 +14,7 @@
    PICTURE: three overlapping rings in the hero with OnDemand CFO at the centre
    COLOUR and TYPE: deep navy #0b1f3a bands, white panels, crimson #b0123b accent; Red Hat Display + Red Hat Text
    LAYOUT: blue hero, white sections divided by rules, quote tool with sticky estimate, blue footer */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#06111f);--alt:light-dark(#f3f5f9,#0b1a30);--paper:light-dark(#fff,#0d1c33);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22344f);--blue:#0b1f3a;--blue2:#16325a;--mag:#b0123b;--magsoft:light-dark(#f8e7ec,#34111f);--chip:light-dark(#0b1f3a,#e8ecf6);--chipink:light-dark(#fff,#0b1f3a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06111f);--alt:light-dark(#f3f5f9,#0b1a30);--paper:light-dark(#fff,#0d1c33);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22344f);--blue:#0b1f3a;--blue2:#16325a;--mag:#b0123b;--magsoft:light-dark(#f8e7ec,#34111f);--ussoft:light-dark(#fbf1f4,#1d1a2e);--chip:light-dark(#0b1f3a,#e8ecf6);--chipink:light-dark(#fff,#0b1f3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -57,12 +57,7 @@ nav .btn{min-height:40px}
 .rings svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* why */
-.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
-.cmp th,.cmp td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.cmp thead th{font:700 16px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink)}
-.cmp td:first-child{font-weight:600;width:22%}
-.cmp .us{background:var(--magsoft);padding-left:14px}
-.cmp thead .us{color:var(--mag);border-bottom-color:var(--mag)}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin-top:8px}.cmp col.c0{width:19%}.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}.cmp thead th{font:700 16px 'Red Hat Display',sans-serif;border-bottom:0;padding-top:16px;padding-bottom:14px;color:var(--mute)}.cmp thead th.us{background:var(--mag);color:#fff;border-radius:6px 6px 0 0}.cmp tbody th{font:600 15px 'Red Hat Text',sans-serif;padding-left:0}.cmp td b{display:block;font-weight:500}.cmp td span{display:block;color:var(--mute);font-size:14px;margin-top:2px}.cmp td.us{background:var(--ussoft)}.cmp td.us b{font-weight:700}.cmp tr.grp th{font:700 13px 'Red Hat Display',sans-serif;color:var(--mag);padding:26px 0 8px;border-bottom:2px solid var(--ink);letter-spacing:.01em}.cmp tr.grp th{background:linear-gradient(to right,transparent 19%,var(--ussoft) 19%,var(--ussoft) calc(19% + 27%),transparent calc(19% + 27%))}.cmp tbody tr:last-child td.us{border-radius:0 0 6px 6px}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
 .sub{background:var(--blue);color:#fff}.sub .lede,.sub .list li span,.sub .src{color:#c9d3ec}.sub .list li{border-bottom-color:rgba(255,255,255,.15)}.tag{display:inline-block;background:var(--mag);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:14px}
 .subh{font-size:22px;margin:40px 0 4px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}.four div{border-top:3px solid var(--mag);padding-top:14px}.four b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px;margin-bottom:4px}.four span{color:#c9d3ec;font-size:15px}
@@ -172,7 +167,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pdf{--paper:#fff;--alt:#f3f5f9;--ink:#0e1530;--mute:#55607a;--rule:#d9dfeb;margin:0!important;max-width:none!important;color:#0e1530;background:#fff}
 
 @media(max-width:900px){.chev{grid-template-columns:repeat(2,minmax(0,1fr))}.chev div,.chev div:first-child{clip-path:none;padding:18px 20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .in,.two,.about{grid-template-columns:minmax(0,1fr)}.rings{max-width:400px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.three{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp td:first-child{padding-inline-start:0!important;font-size:16px;font-family:'Red Hat Display',sans-serif}.sheet{margin:0}.cmp .us{padding-left:0}}
+@media(max-width:600px){.chev{grid-template-columns:minmax(0,1fr)}.desks{background:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'core' 'd1' 'd2' 'd3' 'd4'}.four{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%}.grid2,.meta,.road,.steps{grid-template-columns:minmax(0,1fr)}.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start;width:auto!important}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.cmp,.cmp tbody{display:block;width:100%}.cmp colgroup{display:none}.cmp tr{grid-template-columns:minmax(0,1fr)}.cmp td.us{padding:8px 10px!important;padding-inline-start:calc(8.5em + 10px)!important;border-radius:6px}.cmp tbody tr:last-child td.us{border-radius:6px}.cmp tbody th[scope=row]{padding-inline-start:0!important;font-size:17px;font-family:'Red Hat Display',sans-serif;padding-top:6px!important}.cmp tr.grp th{display:block;padding:20px 0 6px!important;background:none}.cmp tr.grp{border-bottom:0!important}.cmp td span{font-size:13px}.sheet{margin:0}.cmp .us{padding-left:0}}
 @media(prefers-reduced-motion:no-preference){.ring{transform-box:fill-box;transform-origin:center;animation:rise .9s ease-out both}.ring.b{animation-delay:.15s}.ring.c{animation-delay:.3s}@keyframes rise{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.bar,#view1,.req,footer{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
@@ -248,17 +243,21 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <h2>Why OnDemand CFO instead of a regular CFO</h2>
     <p class="lede">Most CFOs send legal and tax questions to outside counsel and wait. Ours answers them in the same meeting, and calls advisers only when a signature or opinion is needed.</p>
     <table class="cmp stack">
+      <colgroup><col class="c0"><col><col><col></colgroup>
       <thead><tr><th></th><th class="us">OnDemand CFO</th><th>Full-time CFO</th><th>Typical fractional CFO</th></tr></thead>
       <tbody>
-        <tr><td>Annual cost</td><td class="us">From about US$45,000, scaled to the days you need</td><td>US$300,000–500,000 fully loaded (US benchmark)</td><td>US$36,000–180,000</td></tr>
-        <tr><td>Legal training</td><td class="us">Qualified lawyer: contracts, entities, trusts, intercompany agreements</td><td>Rare; relies on counsel</td><td>Rare; relies on counsel</td></tr>
-        <tr><td>Tax depth</td><td class="us">Former Tax Director for the Americas; LL.M. in cross-border taxation</td><td>Relies on tax advisers</td><td>Relies on tax advisers</td></tr>
-        <tr><td>Hard markets</td><td class="us">Built for Latin America: dual currencies, inflation, sanctions licenses, US-parent reporting</td><td>Depends on the hire</td><td>Usually domestic, single-currency</td></tr>
-        <tr><td>Panama substance (Law 526)</td><td class="us">Based in Panama: applicability review, substance plan and annual file</td><td>Depends on the hire</td><td>Rarely covered</td></tr>
-        <tr><td>Finance transformation</td><td class="us">Processes, systems, controls and team redesigned end to end, with legal and tax built in</td><td>Often too busy running the month</td><td>Advice, rarely delivery</td></tr>
-        <tr><td>AML compliance</td><td class="us">Owns the program across operations, finance, legal and tax</td><td>Often left to operations or legal</td><td>Rarely covered</td></tr>
-        <tr><td>Commitment</td><td class="us">Monthly retainer, 30 days' notice, can convert to full-time</td><td>Employment contract, severance</td><td>Monthly retainer</td></tr>
-        <tr><td>Time to start</td><td class="us">Within 2 weeks</td><td>Months of recruiting</td><td>A few weeks</td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Cost and commitment</th></tr>
+        <tr><th scope="row">Annual cost</th><td class="us"><b>From about US$45,000</b><span>Scaled to the days you need</span></td><td><b>US$300,000–500,000</b><span>Fully loaded, US benchmark</span></td><td><b>US$36,000–180,000</b><span>Monthly retainer</span></td></tr>
+        <tr><th scope="row">Commitment</th><td class="us"><b>Month to month</b><span>After 6 months, 30 days' notice</span></td><td><b>Employment contract</b><span>Severance on exit</span></td><td><b>Monthly retainer</b><span>Notice terms vary</span></td></tr>
+        <tr><th scope="row">Time to start</th><td class="us"><b>Within 2 weeks</b><span>Scoping call, then start</span></td><td><b>Months</b><span>Search plus notice period</span></td><td><b>A few weeks</b></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Expertise</th></tr>
+        <tr><th scope="row">Legal</th><td class="us"><b>Qualified lawyer</b><span>Contracts, entities, trusts, intercompany</span></td><td><b>Rare</b><span>Relies on counsel</span></td><td><b>Rare</b><span>Relies on counsel</span></td></tr>
+        <tr><th scope="row">Tax</th><td class="us"><b>Former Tax Director, Americas</b><span>LL.M. in cross-border taxation</span></td><td><b>Generalist</b><span>Relies on tax advisers</span></td><td><b>Generalist</b><span>Relies on tax advisers</span></td></tr>
+        <tr><th scope="row">Hard markets</th><td class="us"><b>Built for Latin America</b><span>Dual currency, inflation, sanctions, US parent</span></td><td><b>Depends on the hire</b></td><td><b>Usually domestic</b><span>Single currency</span></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Coverage</th></tr>
+        <tr><th scope="row">Finance transformation</th><td class="us"><b>End to end, team included</b><span>Processes, systems, controls, people</span></td><td><b>Limited time</b><span>Busy running the month</span></td><td><b>Advice</b><span>Rarely delivery</span></td></tr>
+        <tr><th scope="row">Panama substance</th><td class="us"><b>Based in Panama</b><span>Review, plan and annual file</span></td><td><b>Depends on the hire</b></td><td><b>Rarely covered</b></td></tr>
+        <tr><th scope="row">AML compliance</th><td class="us"><b>Owns the program</b><span>Across operations, finance, legal and tax</span></td><td><b>Often left to others</b><span>Operations or legal</span></td><td><b>Rarely covered</b></td></tr>
       </tbody>
     </table>
     <p class="src">Cost ranges reflect 2026 US industry benchmarks for full-time and fractional CFOs; OnDemand CFO pricing comes from the quote tool below.</p>
