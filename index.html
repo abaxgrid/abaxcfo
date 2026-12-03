@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnDemand CFO Quote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a finance advisory firm's intake desk, calm and exact
+   IDEA: an engagement-letter generator: answers in, priced proposal out
+   PICTURE: the live fee panel beside the questionnaire, then the proposal sheet
+   COLOUR and TYPE: white, ink #121212, red tab #e3120b, slate #2e6f8e; Source Serif 4 + Inter
+   LAYOUT: one calm form column with a sticky estimate; proposal as a printable sheet */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#0c1317);--paper:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5a6670,#9aa8b1);--rule:light-dark(#d6dde2,#26343c);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--panel:light-dark(#e3ecf0,#18262e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;margin:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;text-wrap:balance;margin-bottom:10px}
+h2{font-size:24px;line-height:1.2;margin-bottom:10px}
+p{margin:0 0 12px;max-width:70ch}
+.top{background:var(--paper);border-bottom:1px solid var(--rule);padding:22px max(5vw,16px) 18px}
+.tab{width:56px;height:10px;background:var(--red);margin-bottom:16px}
+.top p{color:var(--mute);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,12px) 64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+form{background:var(--paper);padding:clamp(20px,4vw,40px)}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:20px 0 8px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:10px;font-size:17px}
+legend+*{clear:both}
+.hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:block;font-size:14px;font-weight:500}
+input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;margin-top:4px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:22px;font-size:15px;cursor:pointer;background:var(--paper)}
+.chips input:checked+span{background:var(--slate);border-color:var(--slate);color:#fff}
+.chips input:focus-visible+span,input:focus-visible,button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+aside{position:sticky;top:16px;background:var(--paper);padding:22px;border-top:6px solid var(--red)}
+aside small{display:block;font-size:13px;color:var(--mute)}
+.big{font:600 clamp(36px,5vw,48px)/1.05 'Source Serif 4',Georgia,serif;margin:4px 0 2px;white-space:nowrap}
+.rows{margin:14px 0;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:7px 0}
+.rows b{font-weight:600;white-space:nowrap;text-align:right}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{font-size:13px;background:var(--panel);padding:10px;margin-top:10px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff;width:100%;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(4vw,12px);background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar strong{margin-right:auto}
+.bar select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.bar .go{width:auto;margin:0}
+#msg{flex-basis:100%;font-size:13px;color:var(--mute);min-height:1em}
+#view2[hidden],#view1[hidden]{display:none}
+.sheet{max-width:860px;margin:24px auto 64px;background:var(--paper);padding:clamp(24px,6vw,64px)}
+.sheet section{border-top:1px solid var(--rule);padding:24px 0 6px;break-inside:avoid-page}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:14px;color:var(--mute);margin-bottom:24px}
+.meta b{display:block;color:var(--ink);font-weight:600}
+.lead{font-size:18px}
+ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.ph{background:var(--panel);padding:16px;border-top:4px solid var(--slate)}
+.ph:last-child{border-top-color:var(--red)}
+.ph small{display:block;font-weight:600;color:var(--slate);font-size:13px}
+.ph h3{font-size:18px;margin:4px 0 8px}
+.ph p{font-size:14px;margin:0}
+.sign{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute)}
+.sign a{color:var(--slate)}
+.ex{background:var(--paper);border-left:6px solid var(--slate);padding:16px 18px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.ex p{margin:0;flex:1 1 260px;font-size:15px}.ex button{flex:none}
+.req{max-width:860px;margin:24px auto 0;background:var(--panel);padding:clamp(18px,4vw,32px)}.req h2{font-size:20px}.req dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px}.req dt{font-weight:600}.req dd{margin:0}
+@media(max-width:600px){.req dl{grid-template-columns:minmax(0,1fr)}.req dd{margin-bottom:8px}}
+.pdf{--paper:#fff;--ink:#121212;--mute:#5a6670;--rule:#d6dde2;--slate:#2e6f8e;--panel:#e3ecf0;margin:0!important;max-width:none!important;color:#121212;background:#fff}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}}
+@media(max-width:600px){.grid2,.meta,.road{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.sheet{margin:0}}
+@media(prefers-reduced-motion:no-preference){.big{transition:color .2s}}
+@media print{.bar,.top,#view1,.req{display:none!important}.sheet{margin:0;max-width:none;padding:0}body{background:#fff}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div id="view1">
+  <header class="top">
+    <div class="tab"></div>
+    <h1>Get a fractional CFO quote</h1>
+    <p>Answer a few questions about your company. The estimate updates as you go, and you can turn it into a full proposal to download as a PDF.</p>
+  </header>
+
+  <div class="wrap">
+    <form id="q" novalidate>
+      <div class="ex"><p><b>See an example.</b> A Finance Director request for a Venezuela operation with a US parent, taken from a LinkedIn hiring post.</p><button type="button" id="exbtn">Load example</button></div>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="grid2">
+          <label class="f">Company name<input type="text" name="company" autocomplete="organization"></label>
+          <label class="f">Your name<input type="text" name="contact" autocomplete="name"></label>
+          <label class="f">Your role<input type="text" name="role" autocomplete="organization-title"></label>
+          <label class="f">Email<input type="email" name="email" autocomplete="email"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where does the business operate?</legend>
+        <div class="chips" data-name="country" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Industry</legend>
+        <div class="chips" data-name="industry" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Annual revenue</legend>
+        <div class="chips" data-name="rev" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Legal entities in scope</legend>
+        <div class="chips" data-name="ent" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Financial complexity</legend>
+        <p class="hint">Select all that apply.</p>
+        <div class="chips" data-name="cx" data-type="checkbox"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reporting</legend>
+        <div class="chips" data-name="rep" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What do you need help with?</legend>
+        <p class="hint">Select all that apply.</p>
+        <div class="chips" data-name="svc" data-type="checkbox"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>State of your finance function today</legend>
+        <div class="chips" data-name="state" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>When do you need to start?</legend>
+        <div class="chips" data-name="start" data-type="radio"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>On-site visits expected</legend>
+        <p class="hint">Service is delivered from Panama. Travel is billed separately, at cost.</p>
+        <div class="chips" data-name="travel" data-type="radio"></div>
+      </fieldset>
+    </form>
+
+    <aside aria-live="polite">
+      <small>Estimated monthly retainer</small>
+      <div class="big" id="fee">—</div>
+      <small id="sub">Pick at least one service to see a fee.</small>
+      <div class="rows" id="rows"></div>
+      <div id="extra"></div>
+      <button class="go" id="make" type="button" disabled>Generate proposal</button>
+      <p class="note">Indicative estimate in USD. Final fees are confirmed after a short scoping call.</p>
+    </aside>
+  </div>
+</div>
+
+<div id="view2" hidden>
+  <div class="bar">
+    <button id="back" type="button">← Edit answers</button>
+    <strong>Proposal</strong>
+    <select id="size" aria-label="Paper size"><option value="letter">Letter</option><option value="a4">A4</option></select>
+    <button id="pdf" class="go" type="button">Download PDF</button>
+    <button id="copy" type="button">Copy summary</button>
+    <div id="msg" role="status"></div>
+  </div>
+  <section class="req" id="req" hidden></section>
+  <article class="sheet" id="doc"></article>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+  // ---- Provider details: edit these to reuse the tool ----
+  const PROVIDER = {
+    name: 'Danny Peña Segovia',
+    firm: 'OnDemand CFO by AbaxGrid',
+    title: 'Fractional CFO · Venezuelan CPA and lawyer · LL.M. in Taxation (Miami Law)',
+    email: 'danny@abaxgrid.com',
+    phone: '+507 6330-0677',
+    linkedin: 'https://www.linkedin.com/in/dannypenasegovia/',
+    base: 'Panama',
+    credentials: [
+      'Former Tax Director for the Americas and CFO for a multinational real estate and hospitality group with three Panamanian entities',
+      'Senior tax and finance roles at 3M, Halliburton (oilfield services) and Syngenta; led tax for all of Latin America at 3M',
+      'Venezuelan Contador Público colegiado and lawyer; taught undergraduate and postgraduate taxation at Universidad de Carabobo',
+      'US GAAP reporting (including ASC 740 and ASC 450), IFRS and local GAAP; transfer pricing (Local File, Master File, CbCR)',
+      'Founder of Energy Gazette: Venezuela Edition, an energy-sector intelligence publication'
+    ]
+  };
+
+  // ---- Pricing model: days per month x day rate, with complexity premiums ----
+  const Q = {
+    country: [['pa','Panama'],['ve','Venezuela'],['co','Colombia'],['ca','Rest of Central America'],['la','Other Latin America'],['us','United States']],
+    industry: [['og','Oil, gas and energy'],['re','Real estate and hospitality'],['sv','Services'],['tr','Trade and distribution'],['mf','Manufacturing'],['ot','Other']],
+    rev: [['s','Under US$2M',0.8],['m','US$2M–10M',1],['l','US$10M–50M',1.25],['x','Over US$50M',1.5]],
+    ent: [['1','1',1],['2','2–3',1.15],['4','4 or more',1.35]],
+    cx: [['fx2','Two currencies',0.05],['fx3','Three or more currencies',0.08],['inf','High inflation',0.05],['ofac','Sanctions or OFAC licenses',0.10],['par','Foreign parent company',0.05],['reg','Regulated industry',0.05]],
+    rep: [['loc','Local GAAP only',0],['ifrs','Local GAAP + IFRS',0.03],['us','Local GAAP + US GAAP',0.05]],
+    svc: [
+      ['tre','Treasury and 13-week cash forecast',1.5,'Rolling 13-week cash forecast, FX exposure view, bank relationship management','Weekly'],
+      ['col','Billing and collections',0.5,'Invoicing and collections tracker, aging and escalation','Weekly'],
+      ['tax','Tax compliance',1.5,'Tax calendar for VAT, income tax and withholdings; review and sign-off of filings','Monthly / annual'],
+      ['acc','Accounting close and reporting',2,'Monthly close, financial statements, reporting package and reconciliations','Monthly'],
+      ['bud','Budget and spend control',1,'Annual budget, budget-vs-actual report, approval matrix','Annual / monthly'],
+      ['tnd','Pricing, tenders and project economics',1,'Pricing models per bid or project: margins, IRR, cash flow, risk scenarios','Per project'],
+      ['cmp','Sanctions and anti-corruption compliance',1,'Counterparty and payment screening process, compliance controls and records','Ongoing'],
+      ['aud','External audit coordination',0.5,'Audit calendar, PBC lists, single point of contact for auditors','Annual'],
+      ['brd','Board, parent or investor reporting',0.5,'Monthly or quarterly management pack and KPI dashboard','Monthly / quarterly'],
+      ['bld','Build or restructure the finance function',1,'Chart of accounts, policies, systems review, hiring and training of staff','First 90 days']
+    ],
+    state: [['ok','Team in place, books up to date',1,0],['pt','Partly in place, some backlog',1.1,1.25],['no','Starting from scratch',1.15,1.5]],
+    start: [['now','Within 2 weeks',0.05],['mo','Within a month',0],['fl','Flexible',0]],
+    travel: [['0','None',0],['1','1 per quarter',1],['2','1 per month',3]]
+  };
+  const DEF = {country:'pa',industry:'sv',rev:'m',ent:'1',cx:[],rep:'loc',svc:[],state:'ok',start:'mo',travel:'0'};
+  const usd = n => 'US$' + Math.round(n).toLocaleString('en-US');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const find = (k, id) => Q[k].find(o => o[0] === id);
+  const r25 = n => Math.round(n / 25) * 25, r250 = n => Math.round(n / 250) * 250;
+
+  const form = document.getElementById('q');
+  for (const box of form.querySelectorAll('.chips')) {
+    const k = box.dataset.name, t = box.dataset.type;
+    box.innerHTML = Q[k].map(o => '<label><input type="' + t + '" name="' + k + '" value="' + o[0] + '"><span>' + o[1] + '</span></label>').join('');
+  }
+
+  const read = () => {
+    const fd = new FormData(form), a = {};
+    for (const k of ['company','contact','role','email']) a[k] = (fd.get(k) || '').trim();
+    for (const k of ['country','industry','rev','ent','rep','state','start','travel']) a[k] = fd.get(k) || DEF[k];
+    a.cx = fd.getAll('cx'); a.svc = fd.getAll('svc');
+    return a;
+  };
+  const fill = a => {
+    for (const k of ['company','contact','role','email']) if (a[k]) form.elements[k].value = a[k];
+    for (const k of Object.keys(DEF)) {
+      const v = a[k] ?? DEF[k], vals = Array.isArray(v) ? v : [v];
+      for (const el of form.querySelectorAll('input[name="' + k + '"]')) el.checked = vals.includes(el.value);
+    }
+  };
+
+  const price = a => {
+    if (!a.svc.length) return null;
+    const sdays = 1 + a.svc.reduce((s, id) => s + find('svc', id)[2], 0);
+    const st = find('state', a.state);
+    const days = Math.min(20, Math.max(4, Math.round(sdays * find('rev', a.rev)[2] * find('ent', a.ent)[2] * st[2])));
+    const tier = days <= 8 ? 950 : days <= 12 ? 875 : 850;
+    let prem = a.cx.reduce((s, id) => s + find('cx', id)[2], 0) + find('rep', a.rep)[2] + find('start', a.start)[2];
+    if (a.cx.includes('fx2') && a.cx.includes('fx3')) prem -= 0.05;
+    prem = Math.min(0.25, prem);
+    const rate = r25(tier * (1 + prem));
+    const fee = r250(days * rate);
+    const bDays = st[3] ? Math.min(20, Math.round(days * st[3])) : 0;
+    const build = bDays > days ? { days: bDays, fee: r250(bDays * rate) } : null;
+    return { days, tier, prem, rate, fee, build, hourly: Math.round(rate / 6 / 5) * 5, annual: fee * 12, trips: find('travel', a.travel)[2], fulltime: days >= 16 };
+  };
+
+  const feeEl = document.getElementById('fee'), subEl = document.getElementById('sub'), rowsEl = document.getElementById('rows'), extraEl = document.getElementById('extra'), makeBtn = document.getElementById('make');
+  let A = read(), P = null;
+  const update = () => {
+    A = read(); P = price(A);
+    try { localStorage.setItem('odcfo', JSON.stringify(A)); } catch (e) {}
+    makeBtn.disabled = !P;
+    if (!P) { feeEl.textContent = '—'; subEl.textContent = 'Pick at least one service to see a fee.'; rowsEl.innerHTML = ''; extraEl.innerHTML = ''; return; }
+    feeEl.textContent = usd(P.fee);
+    subEl.textContent = P.days + ' days per month at ' + usd(P.rate) + ' per day';
+    rowsEl.innerHTML = [
+      ['Services selected', A.svc.length],
+      ['Complexity premium', Math.round(P.prem * 100) + '%'],
+      P.build ? ['First 3 months (set-up)', usd(P.build.fee) + '/mo'] : null,
+      ['Extra days', usd(P.rate) + '/day'],
+      ['Performance bonus', 'up to 15%/yr'],
+      ['Travel', P.trips ? 'billed at cost' : 'none expected']
+    ].filter(Boolean).map(r => '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+    extraEl.innerHTML = P.fulltime ? '<div class="warn">At ' + P.days + ' days a month, a full-time finance director may suit you better. We can discuss both options.</div>' : '';
+  };
+  form.addEventListener('input', update); form.addEventListener('change', update);
+  try { const s = JSON.parse(localStorage.getItem('odcfo') || 'null'); fill(s || DEF); } catch (e) { fill(DEF); }
+  update();
+
+  // ---- Proposal ----
+  const todayStr = () => new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const buildDoc = () => {
+    const co = esc(A.company || 'Your company'), who = esc([A.contact, A.role].filter(Boolean).join(', ') || 'Management team');
+    const country = find('country', A.country)[1], ind = find('industry', A.industry)[1];
+    const svcs = A.svc.map(id => find('svc', id));
+    const situ = [
+      'Operations in ' + country + ', ' + find('ent', A.ent)[1] + ' legal ' + (A.ent === '1' ? 'entity' : 'entities') + ' in scope, annual revenue ' + find('rev', A.rev)[1] + '.',
+      'Industry: ' + ind.toLowerCase() + '.',
+      'Reporting: ' + find('rep', A.rep)[1] + '.',
+      ...A.cx.map(id => find('cx', id)[1] + '.'),
+      'Finance function today: ' + find('state', A.state)[1].toLowerCase() + '.'
+    ];
+    const plan = [];
+    if (P.build) plan.push(['Set-up phase', 'First 3 months', P.build.days + ' days per month', usd(P.build.fee)]);
+    plan.push([P.build ? 'Ongoing retainer' : 'Monthly retainer', P.build ? 'From month 4' : 'From month 1', P.days + ' days per month', usd(P.fee)]);
+    const travel = P.trips ? 'Travel to the client site (about ' + find('travel', A.travel)[1].toLowerCase() + ') is covered separately by the client and is not included in the retainer: flights, lodging, ground transport and per diem.' : 'No on-site visits are planned. Any travel requested later is covered separately by the client and not included in the retainer.';
+    return '<div class="tab"></div>' +
+      '<h1>Fractional CFO Proposal: ' + co + '</h1>' +
+      '<div class="meta"><div><b>Prepared for</b>' + who + ', ' + co + '</div><div><b>Prepared by</b>' + esc(PROVIDER.name) + ', ' + esc(PROVIDER.firm) + '</div><div><b>Date</b>' + todayStr() + '</div><div><b>Engagement</b>Fractional CFO, delivered from ' + esc(PROVIDER.base) + '; professional services contract in USD</div></div>' +
+      '<section><h2>Executive summary</h2><p class="lead">We propose a fractional CFO engagement of ' + P.days + ' days per month for ' + usd(P.fee) + ' per month, covering ' + svcs.length + ' finance ' + (svcs.length === 1 ? 'area' : 'areas') + '.</p>' +
+      '<p>You get senior CFO judgment at a fraction of a full-time cost, with a direct line to your leadership. The engagement scales up or down with your needs and can convert to a full-time role.</p>' +
+      (P.build ? '<p>Because your finance function needs set-up work, the first 3 months run at ' + P.build.days + ' days per month (' + usd(P.build.fee) + '), then step down to the ongoing retainer.</p>' : '') + '</section>' +
+      '<section><h2>Your situation</h2><ul>' + situ.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
+      '<section><h2>Scope of services</h2><table class="stack"><thead><tr><th>Area</th><th>Deliverable</th><th>Cadence</th></tr></thead><tbody>' + svcs.map(s => '<tr><td>' + s[1] + '</td><td>' + s[3] + '</td><td>' + s[4] + '</td></tr>').join('') + '<tr><td>CFO leadership</td><td>Direct counsel to the CEO or VP, finance strategy and decision support</td><td>Ongoing</td></tr></tbody></table></section>' +
+      '<section><h2>Who you work with</h2><p><b>' + esc(PROVIDER.name) + '</b>, ' + esc(PROVIDER.title) + '.</p><ul>' + PROVIDER.credentials.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></section>' +
+      '<section><h2>First 90 days</h2><p>By day 90 you have a working cash forecast, a reliable monthly close and a documented control framework.</p><div class="road">' +
+      '<div class="ph"><small>Days 1–30</small><h3>Diagnose and stabilize</h3><p>Review books, bank accounts, tax filings and contracts. Launch the cash forecast and clear urgent items.</p></div>' +
+      '<div class="ph"><small>Days 31–60</small><h3>Control and report</h3><p>Close calendar, reporting package, approval matrix and compliance checks.</p></div>' +
+      '<div class="ph"><small>Days 61–90</small><h3>Plan and scale</h3><p>Budget, pricing templates, audit readiness and a staffing plan.</p></div></div></section>' +
+      '<section><h2>Fees and terms</h2><table class="stack"><thead><tr><th>Phase</th><th>Period</th><th>Time</th><th class="n">Monthly fee</th></tr></thead><tbody>' + plan.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="n">' + r[3] + '</td></tr>').join('') + '</tbody></table>' +
+      '<ul><li><b>Delivery.</b> Services delivered from ' + esc(PROVIDER.base) + ', remotely, with travel as needed.</li>' +
+      '<li><b>Retainer.</b> Invoiced monthly in advance, paid in USD by wire within 10 days.</li>' +
+      '<li><b>Extra time.</b> Days beyond the agreed plan at ' + usd(P.rate) + ' per day; short ad-hoc requests at ' + usd(P.hourly) + ' per hour, pre-approved.</li>' +
+      '<li><b>Performance bonus.</b> Up to 15% of annual retainer fees, assessed every six months against KPIs agreed in month one, such as on-time filings with no penalties, monthly close within 10 business days, forecast accuracy and a clean audit opinion.</li>' +
+      '<li><b>Milestone bonuses.</b> Optional fixed amounts for defined one-off outcomes, agreed per milestone.</li>' +
+      '<li><b>Travel expenses.</b> ' + travel + '</li>' +
+      '<li><b>Term.</b> Initial 6 months, then month to month; 30 days\' notice by either party. Fees reviewed once a year.</li>' +
+      '<li><b>Conversion.</b> Option to convert to a full-time role by mutual agreement, with no conversion fee.</li>' +
+      '<li><b>Confidentiality.</b> Full confidentiality and a conflict-of-interest declaration.</li></ul>' +
+      '<p class="note">This proposal is based on the answers provided and is valid for 30 days. Final scope and fees are confirmed after a scoping call.</p></section>' +
+      '<section><h2>Next steps</h2><ol><li>A 30-minute scoping call to confirm priorities and the current state of the books.</li><li>Access under NDA to recent financial statements and the tax calendar.</li><li>Engagement letter and start date.</li></ol>' +
+      '<div class="sign"><span><b>' + esc(PROVIDER.name) + '</b></span><span>' + esc(PROVIDER.email) + '</span><span>' + esc(PROVIDER.phone) + '</span><a href="' + esc(PROVIDER.linkedin) + '">LinkedIn</a></div></section>';
+  };
+
+  // ---- Worked example: Luis Diaz's LinkedIn post (Finance Director, Venezuela operation) ----
+  const EXAMPLE = {
+    answers: { company: 'Venezuela operation (US parent)', contact: 'Luis Diaz', role: 'Hiring manager', email: '', country: 've', industry: 'og', rev: 'm', ent: '1', cx: ['fx2','inf','ofac','par'], rep: 'us', svc: ['tre','col','tax','acc','bud','tnd','cmp','aud','brd'], state: 'pt', start: 'mo', travel: '1' },
+    summary: [
+      ['Source', 'LinkedIn post by Luis Diaz, hiring a Finance Director for a Venezuela operation of a US parent company'],
+      ['Context', 'Two currencies (USD and bolívares), high inflation, OFAC licenses, oil and gas operators as clients'],
+      ['They need', 'Treasury and 13-week forecast; local and US banks; invoicing and collections; SENIAT VAT, income tax and withholdings; VEN-NIF books and US GAAP reporting; budget control; tender pricing (margins, IRR, cash flow); OFAC, sanctions and anti-corruption support; external audits'],
+      ['Requirements', 'Venezuelan CPA, 10+ years in finance with 5+ in management, oil and gas and multinational experience, fluent English, advanced Excel and modeling'],
+      ['They offer', 'Professional services contract in USD, performance and milestone bonuses, direct line to the Vice President'],
+      ['Assumed here', 'Revenue of US$2M–10M, one legal entity and a finance function partly in place (not stated in the post); one site visit per quarter']
+    ]
+  };
+  const reqEl = document.getElementById('req');
+  const showSummary = on => {
+    reqEl.hidden = !on;
+    reqEl.innerHTML = on ? '<h2>Request summary</h2><dl>' + EXAMPLE.summary.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl><p class="note">Shown on screen only. The PDF contains the proposal below.</p>' : '';
+  };
+  const openProposal = isExample => { if (!P) return; doc.innerHTML = buildDoc(); showSummary(isExample); v1.hidden = true; v2.hidden = false; say(''); window.scrollTo(0, 0); };
+  document.getElementById('exbtn').addEventListener('click', () => { fill(EXAMPLE.answers); for (const k of ['company','contact','role','email']) form.elements[k].value = EXAMPLE.answers[k]; update(); openProposal(true); });
+
+  const v1 = document.getElementById('view1'), v2 = document.getElementById('view2'), doc = document.getElementById('doc'), msg = document.getElementById('msg');
+  const say = t => { msg.textContent = t; };
+  makeBtn.addEventListener('click', () => openProposal(false));
+  if (location.hash === '#example') document.getElementById('exbtn').click();
+  document.getElementById('back').addEventListener('click', () => { v2.hidden = true; v1.hidden = false; window.scrollTo(0, 0); });
+
+  // Downloads: Claude artifact capability when present, plain browser download otherwise
+  let dl = null;
+  const ready = (async () => { try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } })();
+  const save = async (filename, blob) => {
+    await ready;
+    if (dl) {
+      try { await dl.save({ filename, data: blob }); say('Saved ' + filename + '.'); }
+      catch (e) { const c = e && e.code; say(c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'A save prompt is already open. Try again in a moment.' : c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser or on a computer.' : 'Could not save the file here.'); }
+      return;
+    }
+    try {
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000); say('Saved ' + filename + '.');
+    } catch (e) { say('Could not save the file here.'); }
+  };
+
+  const pdfBtn = document.getElementById('pdf');
+  pdfBtn.addEventListener('click', async () => {
+    if (typeof html2pdf !== 'function') { say('PDF tool is still loading. Try again in a second.'); return; }
+    pdfBtn.disabled = true; say('Building PDF…'); doc.classList.add('pdf');
+    try {
+      const blob = await html2pdf().set({
+        margin: [14, 14, 16, 14], image: { type: 'jpeg', quality: 0.96 },
+        html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: document.getElementById('size').value, orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.ph', 'h2', 'li'] }
+      }).from(doc).outputPdf('blob');
+      doc.classList.remove('pdf');
+      const slug = (A.company || 'client').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'client';
+      await save('Fractional-CFO-Proposal-' + slug + '.pdf', blob);
+    } catch (e) { doc.classList.remove('pdf'); say('PDF could not be built here.'); }
+    pdfBtn.disabled = false;
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const t = 'Fractional CFO quote for ' + (A.company || 'my company') + '\n' + P.days + ' days/month at ' + usd(P.rate) + '/day = ' + usd(P.fee) + '/month' + (P.build ? '\nSet-up (first 3 months): ' + usd(P.build.fee) + '/month' : '') + '\nServices: ' + A.svc.map(id => find('svc', id)[1]).join('; ') + '\nContact: ' + [A.contact, A.email].filter(Boolean).join(', ') + '\nSend to ' + PROVIDER.email;
+    try { await navigator.clipboard.writeText(t); say('Summary copied. Email it to ' + PROVIDER.email + ' to book a scoping call.'); }
+    catch (e) { say('Copy was blocked. Email ' + PROVIDER.email + ' to book a scoping call.'); }
+  });
+}
+</script>
+</body>
+</html>
