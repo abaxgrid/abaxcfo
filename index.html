@@ -12,9 +12,9 @@
 /* VOICE: senior advisory firm, confident and precise, no hype
    IDEA: three disciplines in one seat: finance, law and tax overlap in one CFO
    PICTURE: three overlapping rings in the hero with OnDemand CFO at the centre
-   COLOUR and TYPE: deep navy #0b1f3a bands, white panels, crimson #b0123b accent; Red Hat Display + Red Hat Text
+   COLOUR and TYPE: deep navy #0b1f3a bands, white panels, azure #1f5fd6 accent; Red Hat Display + Red Hat Text
    LAYOUT: blue hero, white sections divided by rules, quote tool with sticky estimate, blue footer */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#06111f);--alt:light-dark(#f3f5f9,#0b1a30);--paper:light-dark(#fff,#0d1c33);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22344f);--blue:#0b1f3a;--blue2:#16325a;--mag:#b0123b;--magsoft:light-dark(#f8e7ec,#34111f);--ussoft:light-dark(#fbf1f4,#1d1a2e);--chip:light-dark(#0b1f3a,#e8ecf6);--chipink:light-dark(#fff,#0b1f3a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06111f);--alt:light-dark(#f3f5f9,#0b1a30);--paper:light-dark(#fff,#0d1c33);--ink:light-dark(#0e1530,#e8ecf6);--mute:light-dark(#55607a,#a3adc6);--rule:light-dark(#d9dfeb,#22344f);--blue:#0b1f3a;--blue2:#16325a;--mag:#1f5fd6;--magtx:light-dark(#1f5fd6,#7fb0ff);--magsoft:light-dark(#e7eefb,#16294a);--ussoft:light-dark(#f1f5fd,#11223d);--chip:light-dark(#0b1f3a,#e8ecf6);--chipink:light-dark(#fff,#0b1f3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -39,7 +39,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 nav{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);padding:0 max(5vw,16px)}
 nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px 0}
 .brand{font:700 18px 'Red Hat Display',sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand span{color:var(--mag)}
+.brand span{color:#8fc2ff}
 .links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
 .links a{flex:none;text-decoration:none;opacity:.85;padding:10px 0}
 .links a:hover{opacity:1}
@@ -48,7 +48,7 @@ nav .btn{min-height:40px}
 /* hero */
 .hero{background:var(--blue);color:#fff}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
-.hero h1 em{font-style:normal;color:#ff8fa6}
+.hero h1 em{font-style:normal;color:#8fc2ff}
 .hero .lede{color:#c9d3ec}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:14px;color:#c9d3ec}
@@ -57,15 +57,15 @@ nav .btn{min-height:40px}
 .rings svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* why */
-.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin-top:8px}.cmp col.c0{width:19%}.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}.cmp thead th{font:700 16px 'Red Hat Display',sans-serif;border-bottom:0;padding-top:16px;padding-bottom:14px;color:var(--mute)}.cmp thead th.us{background:var(--mag);color:#fff;border-radius:6px 6px 0 0}.cmp tbody th{font:600 15px 'Red Hat Text',sans-serif;padding-left:0}.cmp td b{display:block;font-weight:500}.cmp td span{display:block;color:var(--mute);font-size:14px;margin-top:2px}.cmp td.us{background:var(--ussoft)}.cmp td.us b{font-weight:700}.cmp tr.grp th{font:700 13px 'Red Hat Display',sans-serif;color:var(--mag);padding:26px 0 8px;border-bottom:2px solid var(--ink);letter-spacing:.01em}.cmp tr.grp th{background:linear-gradient(to right,transparent 19%,var(--ussoft) 19%,var(--ussoft) calc(19% + 27%),transparent calc(19% + 27%))}.cmp tbody tr:last-child td.us{border-radius:0 0 6px 6px}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin-top:8px}.cmp col.c0{width:19%}.cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}.cmp thead th{font:700 16px 'Red Hat Display',sans-serif;border-bottom:0;padding-top:16px;padding-bottom:14px;color:var(--mute)}.cmp thead th.us{background:var(--mag);color:#fff;border-radius:6px 6px 0 0}.cmp tbody th{font:600 15px 'Red Hat Text',sans-serif;padding-left:0}.cmp td b{display:block;font-weight:500}.cmp td span{display:block;color:var(--mute);font-size:14px;margin-top:2px}.cmp td.us{background:var(--ussoft)}.cmp td.us b{font-weight:700}.cmp tr.grp th{font:700 13px 'Red Hat Display',sans-serif;color:var(--magtx);padding:26px 0 8px;border-bottom:2px solid var(--ink);letter-spacing:.01em}.cmp tr.grp th{background:linear-gradient(to right,transparent 19%,var(--ussoft) 19%,var(--ussoft) calc(19% + 27%),transparent calc(19% + 27%))}.cmp tbody tr:last-child td.us{border-radius:0 0 6px 6px}
 .src{font-size:13px;color:var(--mute);margin-top:10px}
 .sub{background:var(--blue);color:#fff}.sub .lede,.sub .list li span,.sub .src{color:#c9d3ec}.sub .list li{border-bottom-color:rgba(255,255,255,.15)}.tag{display:inline-block;background:var(--mag);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:14px;margin-bottom:14px}
 .subh{font-size:22px;margin:40px 0 4px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:16px}.four div{border-top:3px solid var(--mag);padding-top:14px}.four b{display:block;font-family:'Red Hat Display',sans-serif;font-size:17px;margin-bottom:4px}.four span{color:#c9d3ec;font-size:15px}
 .desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'d1 . d2' '. core .' 'd3 . d4';gap:28px 14px;margin-top:28px;max-width:900px;background:linear-gradient(to bottom right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px)),linear-gradient(to top right,transparent calc(50% - 1px),var(--mag) 50%,transparent calc(50% + 1px))}.desk{background:var(--paper);border:1px solid var(--rule);padding:16px;border-radius:4px}.desk b,.core b{display:block;font-family:'Red Hat Display',sans-serif;font-size:18px;margin-bottom:4px}.desk span{color:var(--mute);font-size:14px}.d1{grid-area:d1}.d2{grid-area:d2}.d3{grid-area:d3}.d4{grid-area:d4}.core{grid-area:core;background:var(--mag);color:#fff;padding:20px;border-radius:4px;text-align:center;align-self:center}.core span{font-size:14px}
-.chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}.chev div{background:var(--blue);color:#fff;padding:18px 28px 20px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}.chev div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:22px}.chev div:last-child{background:var(--mag)}.chev b{display:block;font-family:'Red Hat Display',sans-serif;font-size:19px;margin-bottom:6px}.chev span{font-size:14px;color:#d5dcec;display:block}.chev div:last-child span{color:#fbe3e9}
+.chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:28px}.chev div{background:var(--blue);color:#fff;padding:18px 28px 20px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}.chev div:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:22px}.chev div:last-child{background:var(--mag)}.chev b{display:block;font-family:'Red Hat Display',sans-serif;font-size:19px;margin-bottom:6px}.chev span{font-size:14px;color:#d5dcec;display:block}.chev div:last-child span{color:#dce8fb}
 #transformation .four span{color:var(--mute)}#transformation .subh{margin-top:48px}#transformation .subh+p{color:var(--mute)}
-.roi-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:4px;margin:8px 0 28px}.roi-f .t{font:700 26px 'Red Hat Display',sans-serif;color:#ff8fa6}.roi-f .eq{font-size:24px}.frac{display:inline-flex;flex-direction:column;align-items:center;font:600 18px 'Red Hat Display',sans-serif}.frac span:first-child{border-bottom:2px solid #fff;padding:0 6px 4px}.frac span:last-child{padding-top:4px}.note2{flex-basis:100%;font-size:14px;color:#c9d3ec}
-.kpi{width:100%;border-collapse:collapse;font-size:15px}.kpi th{text-align:left;font:700 15px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}.kpi td{border-bottom:1px solid var(--rule);padding:11px 14px 11px 0;vertical-align:top}.kpi td:first-child{font-weight:600;color:var(--mag);white-space:nowrap}.kpi td:nth-child(2){font-weight:600}.kpi td:nth-child(3){color:var(--mute)}
+.roi-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--blue);color:#fff;padding:22px 26px;border-radius:4px;margin:8px 0 28px}.roi-f .t{font:700 26px 'Red Hat Display',sans-serif;color:#8fc2ff}.roi-f .eq{font-size:24px}.frac{display:inline-flex;flex-direction:column;align-items:center;font:600 18px 'Red Hat Display',sans-serif}.frac span:first-child{border-bottom:2px solid #fff;padding:0 6px 4px}.frac span:last-child{padding-top:4px}.note2{flex-basis:100%;font-size:14px;color:#c9d3ec}
+.kpi{width:100%;border-collapse:collapse;font-size:15px}.kpi th{text-align:left;font:700 15px 'Red Hat Display',sans-serif;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}.kpi td{border-bottom:1px solid var(--rule);padding:11px 14px 11px 0;vertical-align:top}.kpi td:first-child{font-weight:600;color:var(--magtx);white-space:nowrap}.kpi td:nth-child(2){font-weight:600}.kpi td:nth-child(3){color:var(--mute)}
 .hint2{color:var(--mute);margin-top:-2px}.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}.roi-in{display:grid;gap:12px}.roi-out{background:var(--blue);color:#fff;padding:24px}.roi-out small{color:#c9d3ec;font-size:13px}.roi-out .note{font-size:13px;color:#c9d3ec;margin:10px 0 0}.roi-out .rows div{border-bottom-color:rgba(255,255,255,.15)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .three div{border-top:3px solid var(--mag);padding-top:16px}
@@ -150,7 +150,7 @@ footer .ct{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .sheet h2{font-size:23px;margin-bottom:10px}
 .sheet section{border-top:1px solid var(--rule);padding:24px 0 6px;break-inside:avoid-page}
 .sheet .tab{width:56px;height:8px;background:var(--mag);margin-bottom:18px}
-.sheet .kicker{font-weight:600;color:var(--mag);margin-bottom:6px}
+.sheet .kicker{font-weight:600;color:var(--magtx);margin-bottom:6px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:14px;color:var(--mute);margin-bottom:24px}
 .meta b{display:block;color:var(--ink);font-weight:600}
 .sheet .lead{font-size:18px}
@@ -206,12 +206,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="rings" aria-hidden="false">
       <svg viewBox="40 20 440 420" role="img" aria-label="Finance, law and tax overlap in one CFO">
         <defs>
-          <radialGradient id="core-g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#d7345c"/><stop offset="1" stop-color="#b0123b"/></radialGradient>
+          <radialGradient id="core-g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4f8ef5"/><stop offset="1" stop-color="#1f5fd6"/></radialGradient>
         </defs>
         <g stroke-width="1.5">
           <circle class="ring a" cx="260" cy="175" r="130" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.7)"/>
           <circle class="ring b" cx="195" cy="287.5" r="130" fill="rgba(127,166,255,.10)" stroke="#8fb0ff"/>
-          <circle class="ring c" cx="325" cy="287.5" r="130" fill="rgba(176,18,59,.22)" stroke="#e0566f"/>
+          <circle class="ring c" cx="325" cy="287.5" r="130" fill="rgba(56,189,248,.14)" stroke="#38bdf8"/>
         </g>
         <circle cx="260" cy="250" r="54" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
         <circle cx="260" cy="250" r="44" fill="url(#core-g)"/>
@@ -517,7 +517,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 
 <footer class="band">
   <div class="in">
-    <div><div class="brand" style="font-size:22px">OnDemand <span style="color:var(--mag)">CFO</span></div><p>by AbaxGrid · The CFO who speaks law and tax.</p></div>
+    <div><div class="brand" style="font-size:22px">OnDemand <span style="color:#8fc2ff">CFO</span></div><p>by AbaxGrid · The CFO who speaks law and tax.</p></div>
     <div class="ct"><span>danny@abaxgrid.com</span><span>+507 6330-0677</span><a href="https://www.linkedin.com/in/dannypenasegovia/">LinkedIn</a></div>
   </div>
 </footer>
