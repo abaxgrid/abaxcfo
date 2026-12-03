@@ -24,3 +24,7 @@ Edit the `PROVIDER` object (name, contact details, credentials) and the `Q` obje
 ## Hosting
 
 It is a single static file. Serve it with GitHub Pages or any static host. PDF export uses html2pdf.js from cdnjs.
+
+## Languages
+
+English is the default; Spanish and Portuguese are in `i18n.js`, keyed by the English source text. The EN · ES · PT switch translates the page, the quote tool, the ROI calculator, the proposal and the PDF. To change wording, edit the English in `index.html` and the matching key in `i18n.js`.
